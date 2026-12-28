@@ -1,0 +1,199 @@
+@import "tailwindcss";
+
+@layer base {
+  :root {
+    --bg-canvas: #FAF6F0;
+    --bg-surface: #FFFFFF;
+    --bg-linen: #F2EAE0;
+    --bg-warm-tint: #EFE5D8;
+
+    --ink-primary: #2A1810;
+    --ink-secondary: #685042;
+    --ink-muted: #937C6D;
+
+    --accent-caramel: #B56E2E;
+    --accent-caramel-soft: #DFAD76;
+    --accent-cocoa: #4A2511;
+    --accent-spice: #B93829;
+
+    --font-display: 'Fraunces', Georgia, serif;
+    --font-sans: 'Plus Jakarta Sans', -apple-system, BlinkMacSystemFont, 'Segoe UI', sans-serif;
+  }
+
+  html {
+    scroll-behavior: smooth;
+    font-family: var(--font-sans);
+    background-color: var(--bg-canvas);
+    color: var(--ink-primary);
+    -webkit-tap-highlight-color: transparent;
+  }
+
+  body {
+    overflow-x: hidden;
+  }
+}
+
+.font-display {
+  font-family: var(--font-display);
+  font-optical-sizing: auto;
+}
+
+.font-sans {
+  font-family: var(--font-sans);
+}
+
+/* Selective Apple Liquid Glass surfaces — used strictly on floating navigation, search, pills & micro-controls */
+.liquid-glass {
+  background: rgba(255, 252, 247, 0.74);
+  backdrop-filter: blur(22px) saturate(185%);
+  -webkit-backdrop-filter: blur(22px) saturate(185%);
+  border: 1px solid rgba(42, 24, 16, 0.08);
+  box-shadow:
+    inset 0 1px 0 rgba(255, 255, 255, 0.9),
+    0 8px 30px -12px rgba(42, 24, 16, 0.14);
+}
+
+.liquid-glass-dark {
+  background: rgba(42, 24, 16, 0.76);
+  backdrop-filter: blur(20px) saturate(170%);
+  -webkit-backdrop-filter: blur(20px) saturate(170%);
+  border: 1px solid rgba(255, 255, 255, 0.16);
+  box-shadow:
+    inset 0 1px 0 rgba(255, 255, 255, 0.22),
+    0 10px 28px -10px rgba(20, 10, 5, 0.35);
+}
+
+.liquid-glass-pill {
+  background: rgba(255, 252, 247, 0.82);
+  backdrop-filter: blur(16px) saturate(180%);
+  -webkit-backdrop-filter: blur(16px) saturate(180%);
+  border: 1px solid rgba(255, 255, 255, 0.75);
+  box-shadow:
+    inset 0 1px 0 rgba(255, 255, 255, 0.95),
+    0 4px 14px -4px rgba(42, 24, 16, 0.14);
+}
+
+/* Hide scrollbars cleanly for horizontal carousels & category strips */
+.no-scrollbar::-webkit-scrollbar {
+  display: none;
+}
+.no-scrollbar {
+  -ms-overflow-style: none;
+  scrollbar-width: none;
+}
+
+/* Restrained, fluid page & overlay transitions */
+@keyframes fadeSlideUp {
+  from {
+    opacity: 0;
+    transform: translateY(10px);
+  }
+  to {
+    opacity: 1;
+    transform: translateY(0);
+  }
+}
+
+@keyframes fadeIn {
+  from {
+    opacity: 0;
+  }
+  to {
+    opacity: 1;
+  }
+}
+
+.animate-page-in {
+  animation: fadeSlideUp 0.38s cubic-bezier(0.22, 1, 0.36, 1) both;
+}
+
+.animate-fade-in {
+  animation: fadeIn 0.22s ease-out both;
+}
+
+/* Fluid iOS-inspired bottom sheet curve */
+@keyframes sheetSlideUp {
+  from {
+    transform: translateY(100%);
+  }
+  to {
+    transform: translateY(0);
+  }
+}
+
+@keyframes sheetSlideDown {
+  from {
+    transform: translateY(0);
+  }
+  to {
+    transform: translateY(100%);
+  }
+}
+
+@keyframes backdropOut {
+  from {
+    opacity: 1;
+  }
+  to {
+    opacity: 0;
+  }
+}
+
+.animate-sheet-in {
+  animation: sheetSlideUp 0.34s cubic-bezier(0.32, 0.72, 0, 1) both;
+}
+
+.animate-sheet-out {
+  animation: sheetSlideDown 0.24s cubic-bezier(0.32, 0.72, 0, 1) both;
+}
+
+.animate-backdrop-out {
+  animation: backdropOut 0.22s ease-out both;
+}
+
+/* Slow, fluid floating motion for bottom Order Now button */
+@keyframes gentleFloat {
+  0%, 100% {
+    transform: translateY(0px);
+  }
+  50% {
+    transform: translateY(-6px);
+  }
+}
+
+.animate-gentle-float {
+  animation: gentleFloat 3.8s ease-in-out infinite;
+  will-change: transform;
+}
+
+.animate-gentle-float:hover,
+.animate-gentle-float:active {
+  animation-play-state: paused;
+}
+
+@media (prefers-reduced-motion: reduce) {
+  .animate-gentle-float {
+    animation: none;
+  }
+}
+
+/* Subtle image shimmer while loading */
+@keyframes warmShimmer {
+  0% {
+    background-position: -200% 0;
+  }
+  100% {
+    background-position: 200% 0;
+  }
+}
+
+.img-skeleton {
+  background: linear-gradient(90deg, #F2EAE0 25%, #FAF6F0 50%, #F2EAE0 75%);
+  background-size: 200% 100%;
+  animation: warmShimmer 1.6s infinite linear;
+}
+
+/* Safe area bottom padding for floating mobile dock */
+.pb-safe-dock {
+  padding-bottom: calc(5.5rem + env(safe-area-inset-bottom, 0px));
+}
