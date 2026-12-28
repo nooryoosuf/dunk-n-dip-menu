@@ -70,10 +70,10 @@ export function Navbar({ onOpenSearch }: NavbarProps) {
         </button>
       </div>
 
-      {/* Row 2: Sticky Top Categories Section */}
+      {/* Row 2: Sticky Top Categories Section (Mobile & Tablet; Desktop uses Sticky Left Sidebar) */}
       <nav
         aria-label="Menu categories"
-        className="border-t border-[#2A1810]/[0.05] bg-[#FAF6F0]/60"
+        className="border-t border-[#2A1810]/[0.05] bg-[#FAF6F0]/60 lg:hidden"
       >
         <div className="no-scrollbar mx-auto flex max-w-6xl items-center gap-1.5 overflow-x-auto px-4 py-2 sm:px-6">
           <button

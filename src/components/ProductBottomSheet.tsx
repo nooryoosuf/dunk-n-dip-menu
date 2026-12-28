@@ -17,14 +17,25 @@ export function ProductBottomSheet() {
   const [phase, setPhase] = useState<'entering' | 'open' | 'closing'>('open');
   const [pizzaMode, setPizzaMode] = useState<'whole' | 'half'>('whole');
   const [isPortraitImg, setIsPortraitImg] = useState(false);
+  const [isDesktop, setIsDesktop] = useState(() =>
+    typeof window !== 'undefined' ? window.innerWidth >= 768 : false
+  );
 
-  // Smooth continuous swipe-down state
+  // Smooth continuous swipe-down state (mobile)
   const [dragY, setDragY] = useState(0);
   const [isDragging, setIsDragging] = useState(false);
 
   const scrollRef = useRef<HTMLDivElement>(null);
   const dragStartY = useRef<number | null>(null);
   const dragStartTime = useRef<number>(0);
+
+  useEffect(() => {
+    const mq = window.matchMedia('(min-width: 768px)');
+    const onChange = (e: MediaQueryListEvent) => setIsDesktop(e.matches);
+    setIsDesktop(mq.matches);
+    mq.addEventListener('change', onChange);
+    return () => mq.removeEventListener('change', onChange);
+  }, []);
 
   useEffect(() => {
     if (activeItem) {
@@ -49,7 +60,7 @@ export function ProductBottomSheet() {
     }
   }, [activeItem, renderedItem]);
 
-  // Detect natural image aspect ratio so container fits 4:5 (portrait) or 1:1 (square/standard)
+  // Detect natural image aspect ratio for mobile framing (4:5 portrait vs 1:1 square)
   useEffect(() => {
     if (!renderedItem?.image) {
       setIsPortraitImg(false);
@@ -58,11 +69,7 @@ export function ProductBottomSheet() {
     const probe = new Image();
     probe.src = renderedItem.image;
     probe.onload = () => {
-      if (probe.naturalHeight > probe.naturalWidth * 1.08) {
-        setIsPortraitImg(true);
-      } else {
-        setIsPortraitImg(false);
-      }
+      setIsPortraitImg(probe.naturalHeight > probe.naturalWidth * 1.08);
     };
   }, [renderedItem?.image]);
 
@@ -94,8 +101,9 @@ export function ProductBottomSheet() {
       ? renderedItem.halfPrice
       : renderedItem.price;
 
-  // Continuous touch drag-to-dismiss (works on handle, image, and top of scroll body)
+  // Continuous touch drag-to-dismiss on mobile
   const handleTouchStart = (e: React.TouchEvent, forceAllow = false) => {
+    if (isDesktop) return;
     const scrollTop = scrollRef.current?.scrollTop ?? 0;
     if (!forceAllow && scrollTop > 2) return;
     dragStartY.current = e.touches[0].clientY;
@@ -104,19 +112,15 @@ export function ProductBottomSheet() {
   };
 
   const handleTouchMove = (e: React.TouchEvent) => {
-    if (dragStartY.current === null) return;
+    if (isDesktop || dragStartY.current === null) return;
     const delta = e.touches[0].clientY - dragStartY.current;
-    if (delta > 0) {
-      setDragY(delta);
-    } else {
-      setDragY(0);
-    }
+    setDragY(delta > 0 ? delta : 0);
   };
 
   const handleTouchEnd = () => {
-    if (dragStartY.current === null) return;
+    if (isDesktop || dragStartY.current === null) return;
     const elapsed = Math.max(1, performance.now() - dragStartTime.current);
-    const velocity = dragY / elapsed; // px per ms
+    const velocity = dragY / elapsed;
 
     setIsDragging(false);
     dragStartY.current = null;
@@ -128,30 +132,15 @@ export function ProductBottomSheet() {
     }
   };
 
-  // Pointer drag support for desktop handle drag
-  const handlePointerDown = (e: React.PointerEvent) => {
-    if (e.pointerType === 'touch') return;
-    (e.currentTarget as HTMLElement).setPointerCapture(e.pointerId);
-    dragStartY.current = e.clientY;
-    dragStartTime.current = performance.now();
-    setIsDragging(true);
-  };
-
-  const handlePointerMove = (e: React.PointerEvent) => {
-    if (e.pointerType === 'touch' || dragStartY.current === null) return;
-    const delta = e.clientY - dragStartY.current;
-    setDragY(delta > 0 ? delta : 0);
-  };
-
-  const handlePointerUp = (e: React.PointerEvent) => {
-    if (e.pointerType === 'touch' || dragStartY.current === null) return;
-    handleTouchEnd();
-  };
-
-  const sheetTransform =
-    phase === 'entering' || phase === 'closing'
+  const sheetTransform = isDesktop
+    ? phase === 'entering' || phase === 'closing'
+      ? 'scale(0.96) translateY(8px)'
+      : 'scale(1) translateY(0px)'
+    : phase === 'entering' || phase === 'closing'
       ? 'translateY(105%)'
       : `translateY(${dragY}px)`;
+
+  const sheetOpacity = isDesktop && (phase === 'entering' || phase === 'closing') ? 0 : 1;
 
   const backdropOpacity =
     phase === 'entering' || phase === 'closing'
@@ -164,7 +153,7 @@ export function ProductBottomSheet() {
         opacity: backdropOpacity,
         transition: isDragging ? 'none' : 'opacity 260ms ease-out',
       }}
-      className="fixed inset-0 z-50 flex items-end justify-center bg-[#2A1810]/40 backdrop-blur-[4px] sm:items-center sm:p-4"
+      className="fixed inset-0 z-50 flex items-end justify-center bg-[#2A1810]/42 backdrop-blur-[5px] md:items-center md:p-6"
       role="dialog"
       aria-modal="true"
       aria-label={renderedItem.name}
@@ -174,21 +163,19 @@ export function ProductBottomSheet() {
         onClick={(e) => e.stopPropagation()}
         style={{
           transform: sheetTransform,
+          opacity: sheetOpacity,
           transition: isDragging
             ? 'none'
-            : 'transform 300ms cubic-bezier(0.32, 0.72, 0, 1)',
+            : 'transform 300ms cubic-bezier(0.32, 0.72, 0, 1), opacity 220ms ease-out',
         }}
-        className="relative flex max-h-[88vh] w-full max-w-[430px] flex-col overflow-hidden rounded-t-[28px] bg-[#FAF6F0] shadow-[0_-14px_44px_-10px_rgba(42,24,16,0.3)] border border-[#2A1810]/[0.08] sm:rounded-[28px]"
+        className="relative flex max-h-[88vh] w-full max-w-[430px] flex-col overflow-hidden rounded-t-[28px] bg-[#FAF6F0] shadow-[0_20px_60px_-14px_rgba(42,24,16,0.38)] border border-[#2A1810]/[0.08] md:max-h-[600px] md:max-w-[780px] md:rounded-[30px]"
       >
-        {/* Swipeable Top Drag Handle */}
+        {/* Mobile Swipeable Top Drag Handle */}
         <div
           onTouchStart={(e) => handleTouchStart(e, true)}
           onTouchMove={handleTouchMove}
           onTouchEnd={handleTouchEnd}
-          onPointerDown={handlePointerDown}
-          onPointerMove={handlePointerMove}
-          onPointerUp={handlePointerUp}
-          className="absolute inset-x-0 top-0 z-20 flex cursor-grab justify-center pt-2.5 pb-5 active:cursor-grabbing touch-none"
+          className="absolute inset-x-0 top-0 z-20 flex justify-center pt-2.5 pb-5 touch-none md:hidden"
         >
           <div className="h-1.5 w-11 rounded-full bg-white/85 shadow-sm" />
         </div>
@@ -198,22 +185,22 @@ export function ProductBottomSheet() {
           type="button"
           onClick={closeProduct}
           aria-label="Close details"
-          className="liquid-glass-pill absolute top-3.5 right-3.5 z-20 flex h-8 w-8 items-center justify-center rounded-full text-[#2A1810] transition-transform hover:scale-105 active:scale-95"
+          className="liquid-glass-pill absolute top-3.5 right-3.5 z-20 flex h-9 w-9 items-center justify-center rounded-full text-[#2A1810] transition-transform hover:scale-105 active:scale-95 md:top-4 md:right-4"
         >
           <X className="h-4 w-4" />
         </button>
 
-        {/* Scrollable Sheet Content (also swipeable from top) */}
+        {/* Responsive Split Layout: Vertical Sheet on Mobile, Horizontal 50/50 Split on Desktop */}
         <div
           ref={scrollRef}
           onTouchStart={(e) => handleTouchStart(e, false)}
           onTouchMove={handleTouchMove}
           onTouchEnd={handleTouchEnd}
-          className="overflow-y-auto overscroll-contain"
+          className="overflow-y-auto overscroll-contain md:grid md:grid-cols-12 md:overflow-hidden"
         >
-          {/* Image Frame: Adapts to 4:5 (portrait) or 1:1 (square) */}
+          {/* Left / Top Image Column */}
           <div
-            className={`relative w-full overflow-hidden bg-[#F2EAE0] ${
+            className={`relative w-full overflow-hidden bg-[#F2EAE0] md:col-span-6 md:aspect-auto md:h-full md:min-h-[430px] md:max-h-none ${
               isPortraitImg ? 'aspect-[4/5] max-h-[52vh]' : 'aspect-square max-h-[46vh]'
             }`}
           >
@@ -228,7 +215,7 @@ export function ProductBottomSheet() {
             />
 
             {/* Floating Liquid Glass Micro-Badges */}
-            <div className="pointer-events-none absolute bottom-3 left-3.5 flex flex-wrap gap-1.5">
+            <div className="pointer-events-none absolute bottom-3 left-3.5 flex flex-wrap gap-1.5 md:top-4 md:bottom-auto md:left-4">
               {renderedItem.isTopSeller && (
                 <span className="liquid-glass-pill inline-flex items-center gap-1 rounded-full px-2.5 py-1 text-[11px] font-semibold text-[#2A1810]">
                   <Star className="h-3 w-3 fill-[#B56E2E] text-[#B56E2E]" />
@@ -250,43 +237,43 @@ export function ProductBottomSheet() {
             </div>
           </div>
 
-          {/* Details Body */}
-          <div className="px-5 pt-4 pb-[max(1.5rem,env(safe-area-inset-bottom))] sm:px-6 sm:pb-6">
-            <div className="flex items-start justify-between gap-4">
+          {/* Right / Bottom Details Column */}
+          <div className="px-5 pt-4 pb-[max(1.5rem,env(safe-area-inset-bottom))] md:col-span-6 md:flex md:max-h-[600px] md:flex-col md:justify-center md:overflow-y-auto md:px-8 md:py-8">
+            <div className="flex items-start justify-between gap-4 md:block">
               <div>
-                <p className="text-[10px] font-semibold uppercase tracking-[0.14em] text-[#B56E2E]">
+                <p className="text-[10px] font-semibold uppercase tracking-[0.14em] text-[#B56E2E] md:text-[11px]">
                   {renderedItem.categoryName}
                 </p>
-                <h2 className="mt-0.5 font-display text-2xl font-medium leading-tight text-[#2A1810]">
+                <h2 className="mt-0.5 font-display text-2xl font-medium leading-tight text-[#2A1810] md:mt-1.5 md:pr-8 md:text-3xl">
                   {renderedItem.name}
                 </h2>
               </div>
 
-              <div className="shrink-0 text-right">
-                <p className="font-display text-xl font-medium text-[#2A1810] sm:text-2xl">
+              <div className="shrink-0 text-right md:mt-3 md:flex md:items-baseline md:gap-2.5 md:text-left">
+                <p className="font-display text-xl font-medium text-[#2A1810] md:text-2xl">
                   {formatMVR(displayedPrice)}
                 </p>
                 {renderedItem.halfPrice !== null && pizzaMode === 'whole' && (
-                  <p className="text-[11px] font-medium text-[#685042]">
-                    Half {formatMVR(renderedItem.halfPrice)}
+                  <p className="text-[11px] font-medium text-[#685042] md:text-xs">
+                    · Half {formatMVR(renderedItem.halfPrice)}
                   </p>
                 )}
               </div>
             </div>
 
             {renderedItem.description && (
-              <p className="mt-3 text-sm leading-relaxed text-[#685042]">
+              <p className="mt-3 text-sm leading-relaxed text-[#685042] md:mt-4 md:text-[15px]">
                 {renderedItem.description}
               </p>
             )}
 
             {/* Variants / Pack Sizes */}
             {variants.length > 0 && (
-              <div className="mt-4">
+              <div className="mt-4 md:mt-6">
                 <p className="text-[10px] font-semibold uppercase tracking-[0.14em] text-[#937C6D]">
                   {renderedItem.categorySlug === 'pizzas' ? 'Format' : 'Options'}
                 </p>
-                <div className="mt-2 grid grid-cols-2 gap-2">
+                <div className="mt-2 grid grid-cols-2 gap-2.5">
                   {variants.map((variant) => {
                     const isActive =
                       renderedItem.categorySlug === 'pizzas'
@@ -305,7 +292,7 @@ export function ProductBottomSheet() {
                             if (nextItem) openProduct(nextItem);
                           }
                         }}
-                        className={`flex items-center justify-between rounded-2xl border px-3.5 py-2.5 text-left ${
+                        className={`flex items-center justify-between rounded-2xl border px-3.5 py-2.5 text-left md:flex-col md:items-start md:gap-1 md:p-3.5 ${
                           isActive
                             ? 'border-[#4A2511] bg-[#4A2511] text-[#FAF6F0]'
                             : 'border-[#2A1810]/10 bg-white text-[#2A1810] hover:border-[#B56E2E]/50'
@@ -324,7 +311,7 @@ export function ProductBottomSheet() {
                           )}
                         </div>
                         <span
-                          className={`text-xs font-bold ${
+                          className={`text-xs font-bold md:mt-1 md:text-sm ${
                             isActive ? 'text-[#DFAD76]' : 'text-[#B56E2E]'
                           }`}
                         >
@@ -339,11 +326,11 @@ export function ProductBottomSheet() {
 
             {/* Pizza Half & Half quick link */}
             {renderedItem.halfPrice !== null && (
-              <div className="mt-4 pt-1">
+              <div className="mt-4 pt-1 md:mt-5">
                 <Link
                   to={`/half-and-half?first=${renderedItem.slug}`}
                   onClick={closeProduct}
-                  className="inline-flex w-full items-center justify-center gap-2 rounded-full bg-[#EFE5D8] px-4 py-2.5 text-xs font-semibold text-[#2A1810] transition-colors hover:bg-[#E5D6C3]"
+                  className="inline-flex w-full items-center justify-center gap-2 rounded-full bg-[#EFE5D8] px-4 py-2.5 text-xs font-semibold text-[#2A1810] transition-colors hover:bg-[#E5D6C3] md:py-3"
                 >
                   <Pizza className="h-3.5 w-3.5 text-[#B56E2E]" />
                   Pair as Half &amp; Half Pizza
