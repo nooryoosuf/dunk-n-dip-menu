@@ -1,3 +1,4 @@
+import { useEffect, useRef } from 'react';
 import { Link, useLocation, useNavigate } from 'react-router-dom';
 import { Search, Star } from 'lucide-react';
 import { BRAND } from '../data/brand';
@@ -12,22 +13,34 @@ export function Navbar({ onOpenSearch }: NavbarProps) {
   const location = useLocation();
   const navigate = useNavigate();
   const { categories } = useMenuData();
-  const { selectedCategory, setSelectedCategory, onlyPopular, setOnlyPopular } = useMenuFilter();
+  const { activeCategory, scrollToCategory, onlyPopular, setOnlyPopular } = useMenuFilter();
+
+  const pillRefs = useRef<Record<string, HTMLButtonElement | null>>({});
 
   const isHalfPage = location.pathname.startsWith('/half-and-half');
 
+  // Keep active category pill gently scrolled into view on mobile horizontal bar
+  useEffect(() => {
+    if (isHalfPage) return;
+    const btn = pillRefs.current[activeCategory];
+    if (btn) {
+      btn.scrollIntoView({ behavior: 'smooth', inline: 'center', block: 'nearest' });
+    }
+  }, [activeCategory, isHalfPage]);
+
   const handlePickCategory = (slug: string) => {
-    setSelectedCategory(slug);
-    setOnlyPopular(false);
+    if (onlyPopular && slug !== 'all') {
+      setOnlyPopular(false);
+    }
     if (location.pathname !== '/') {
       navigate('/');
+      setTimeout(() => scrollToCategory(slug), 80);
     } else {
-      window.scrollTo({ top: 0, behavior: 'smooth' });
+      scrollToCategory(slug);
     }
   };
 
   const handleTogglePopular = () => {
-    setSelectedCategory('all');
     setOnlyPopular((prev) => !prev);
     if (location.pathname !== '/') {
       navigate('/');
@@ -42,10 +55,7 @@ export function Navbar({ onOpenSearch }: NavbarProps) {
       <div className="mx-auto flex max-w-6xl items-center justify-between px-4 py-2.5 sm:px-6">
         <Link
           to="/"
-          onClick={() => {
-            setSelectedCategory('all');
-            setOnlyPopular(false);
-          }}
+          onClick={() => scrollToCategory('all')}
           className="flex items-center rounded-full focus-visible:outline-2 focus-visible:outline-offset-2 focus-visible:outline-[#B56E2E]"
           aria-label="Dunk N Dip Menu"
         >
@@ -77,10 +87,13 @@ export function Navbar({ onOpenSearch }: NavbarProps) {
       >
         <div className="no-scrollbar mx-auto flex max-w-6xl items-center gap-1.5 overflow-x-auto px-4 py-2 sm:px-6">
           <button
+            ref={(el) => {
+              pillRefs.current['all'] = el;
+            }}
             type="button"
             onClick={() => handlePickCategory('all')}
             className={`shrink-0 rounded-full px-3.5 py-1.5 text-xs font-semibold transition-all ${
-              !isHalfPage && selectedCategory === 'all' && !onlyPopular
+              !isHalfPage && activeCategory === 'all' && !onlyPopular
                 ? 'bg-[#2A1810] text-[#FAF6F0]'
                 : 'bg-white/75 text-[#685042] border border-[#2A1810]/[0.07] hover:text-[#2A1810]'
             }`}
@@ -102,10 +115,13 @@ export function Navbar({ onOpenSearch }: NavbarProps) {
           </button>
 
           {categories.map((cat) => {
-            const active = !isHalfPage && selectedCategory === cat.slug;
+            const active = !isHalfPage && !onlyPopular && activeCategory === cat.slug;
             return (
               <button
                 key={cat.slug}
+                ref={(el) => {
+                  pillRefs.current[cat.slug] = el;
+                }}
                 type="button"
                 onClick={() => handlePickCategory(cat.slug)}
                 className={`shrink-0 rounded-full px-3.5 py-1.5 text-xs font-semibold transition-all ${

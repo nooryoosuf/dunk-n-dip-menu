@@ -22,8 +22,10 @@ const SIDEBAR_GROUPS: { id: MenuGroup; label: string }[] = [
 export function MenuBrowser({ initialCategory, initialQuery = '' }: MenuBrowserProps) {
   const { categories, items: allItems } = useMenuData();
   const {
-    selectedCategory,
-    setSelectedCategory,
+    activeCategory,
+    setActiveCategory,
+    scrollToCategory,
+    isProgrammaticScroll,
     onlyPopular,
     setOnlyPopular,
     onlySpicy,
@@ -32,24 +34,25 @@ export function MenuBrowser({ initialCategory, initialQuery = '' }: MenuBrowserP
     setViewMode,
   } = useMenuFilter();
 
+  // If opened via /menu/:categorySlug, scroll smoothly to that category on mount
   useEffect(() => {
-    if (initialCategory) {
-      setSelectedCategory(initialCategory);
-      setOnlyPopular(false);
+    if (initialCategory && initialCategory !== 'all') {
+      const timer = setTimeout(() => scrollToCategory(initialCategory), 60);
+      return () => clearTimeout(timer);
     }
-  }, [initialCategory, setSelectedCategory, setOnlyPopular]);
+  }, [initialCategory, scrollToCategory]);
 
+  // Always show all categories on the single page (only filtered by Popular / Spicy / Search)
   const filteredItems = useMemo(() => {
     return filterMenuItems(
       {
         query: initialQuery,
-        categorySlug: selectedCategory === 'all' ? 'all' : selectedCategory,
         onlyTopSellers: onlyPopular,
         onlySpicy,
       },
       allItems
     );
-  }, [initialQuery, selectedCategory, onlyPopular, onlySpicy, allItems]);
+  }, [initialQuery, onlyPopular, onlySpicy, allItems]);
 
   const groupedSections = useMemo(() => {
     const map = new Map<string, typeof filteredItems>();
@@ -63,10 +66,42 @@ export function MenuBrowser({ initialCategory, initialQuery = '' }: MenuBrowserP
       .map((c) => ({ category: c, items: map.get(c.slug)! }));
   }, [categories, filteredItems]);
 
-  const selectCategory = (slug: string) => {
-    setSelectedCategory(slug);
-    setOnlyPopular(false);
-    window.scrollTo({ top: 0, behavior: 'smooth' });
+  // Scroll-spy: highlight whichever category section is currently at the top of the viewport
+  useEffect(() => {
+    if (groupedSections.length === 0) return;
+
+    const handleScroll = () => {
+      if (isProgrammaticScroll()) return;
+      if (window.scrollY < 160) {
+        setActiveCategory('all');
+        return;
+      }
+
+      const offset = window.innerWidth >= 1024 ? 110 : 145;
+      let current = groupedSections[0].category.slug;
+
+      for (const { category } of groupedSections) {
+        const el = document.getElementById(`cat-${category.slug}`);
+        if (!el) continue;
+        const rect = el.getBoundingClientRect();
+        if (rect.top <= offset) {
+          current = category.slug;
+        } else {
+          break;
+        }
+      }
+      setActiveCategory(current);
+    };
+
+    window.addEventListener('scroll', handleScroll, { passive: true });
+    return () => window.removeEventListener('scroll', handleScroll);
+  }, [groupedSections, isProgrammaticScroll, setActiveCategory]);
+
+  const handleSidebarSelect = (slug: string) => {
+    if (onlyPopular && slug !== 'all') {
+      setOnlyPopular(false);
+    }
+    scrollToCategory(slug);
   };
 
   return (
@@ -78,21 +113,22 @@ export function MenuBrowser({ initialCategory, initialQuery = '' }: MenuBrowserP
             <div className="space-y-1">
               <button
                 type="button"
-                onClick={() => selectCategory('all')}
+                onClick={() => handleSidebarSelect('all')}
                 className={`flex w-full items-center justify-between rounded-xl px-3 py-2 text-left text-sm font-semibold transition-colors ${
-                  selectedCategory === 'all' && !onlyPopular
+                  activeCategory === 'all' && !onlyPopular
                     ? 'bg-[#2A1810] text-[#FAF6F0]'
                     : 'text-[#2A1810] hover:bg-[#FAF6F0]'
                 }`}
               >
                 <span>All Menu</span>
-                <span className="text-xs opacity-65">{allItems.filter((i) => !i.isOutOfStock).length}</span>
+                <span className="text-xs opacity-65">
+                  {allItems.filter((i) => !i.isOutOfStock).length}
+                </span>
               </button>
 
               <button
                 type="button"
                 onClick={() => {
-                  setSelectedCategory('all');
                   setOnlyPopular((prev) => !prev);
                   window.scrollTo({ top: 0, behavior: 'smooth' });
                 }}
@@ -119,12 +155,12 @@ export function MenuBrowser({ initialCategory, initialQuery = '' }: MenuBrowserP
                     </p>
                     <ul className="mt-1.5 space-y-0.5">
                       {groupCats.map((cat) => {
-                        const active = selectedCategory === cat.slug;
+                        const active = !onlyPopular && activeCategory === cat.slug;
                         return (
                           <li key={cat.slug}>
                             <button
                               type="button"
-                              onClick={() => selectCategory(cat.slug)}
+                              onClick={() => handleSidebarSelect(cat.slug)}
                               className={`flex w-full items-center justify-between rounded-xl px-3 py-1.5 text-left text-[13px] transition-colors ${
                                 active
                                   ? 'bg-[#EFE5D8] font-semibold text-[#2A1810]'
@@ -198,32 +234,15 @@ export function MenuBrowser({ initialCategory, initialQuery = '' }: MenuBrowserP
             </div>
           </div>
 
-          {/* Subtle Half & Half link when browsing Pizzas */}
-          {selectedCategory === 'pizzas' && (
-            <div className="mt-2 flex items-center justify-between gap-3 rounded-2xl bg-[#EFE5D8] px-4 py-3 text-xs sm:px-5">
-              <span className="flex items-center gap-2 font-medium text-[#2A1810]">
-                <Pizza className="h-4 w-4 text-[#B56E2E]" />
-                All pizzas available as Half &amp; Half
-              </span>
-              <Link
-                to="/half-and-half"
-                className="shrink-0 font-semibold text-[#B56E2E] hover:text-[#2A1810]"
-              >
-                Mix two halves →
-              </Link>
-            </div>
-          )}
-
-          {/* Categorized Product Grid or List */}
+          {/* All Categorized Sections on One Single Page */}
           {groupedSections.length === 0 ? (
             <div className="mt-8 rounded-3xl bg-white p-10 text-center border border-[#2A1810]/[0.06]">
-              <p className="font-display text-lg font-medium text-[#2A1810]">
+              <p className="font-display text-lg font-bold text-[#2A1810]">
                 No items match this filter
               </p>
               <button
                 type="button"
                 onClick={() => {
-                  setSelectedCategory('all');
                   setOnlyPopular(false);
                   setOnlySpicy(false);
                 }}
@@ -233,15 +252,35 @@ export function MenuBrowser({ initialCategory, initialQuery = '' }: MenuBrowserP
               </button>
             </div>
           ) : (
-            <div className="mt-4 space-y-10 pb-8">
+            <div className="mt-4 space-y-12 pb-8">
               {groupedSections.map(({ category, items }) => (
-                <div key={category.slug} id={category.slug}>
+                <div
+                  key={category.slug}
+                  id={`cat-${category.slug}`}
+                  className="scroll-mt-[7.5rem] lg:scroll-mt-20"
+                >
                   <div className="mb-3.5 flex items-baseline justify-between border-b border-[#2A1810]/[0.07] pb-2">
                     <h2 className="font-display text-xl font-extrabold text-[#2A1810] sm:text-2xl">
                       {category.name}
                     </h2>
                     <span className="text-xs font-medium text-[#937C6D]">{items.length}</span>
                   </div>
+
+                  {/* Subtle Half & Half link right inside the Pizzas section */}
+                  {category.slug === 'pizzas' && (
+                    <div className="mb-4 flex items-center justify-between gap-3 rounded-2xl bg-[#EFE5D8] px-4 py-2.5 text-xs sm:px-5">
+                      <span className="flex items-center gap-2 font-medium text-[#2A1810]">
+                        <Pizza className="h-4 w-4 text-[#B56E2E]" />
+                        All pizzas available as Half &amp; Half
+                      </span>
+                      <Link
+                        to="/half-and-half"
+                        className="shrink-0 font-semibold text-[#B56E2E] hover:text-[#2A1810]"
+                      >
+                        Mix two halves →
+                      </Link>
+                    </div>
+                  )}
 
                   {viewMode === 'grid' ? (
                     <div className="grid grid-cols-2 gap-3 sm:grid-cols-3 sm:gap-4">
