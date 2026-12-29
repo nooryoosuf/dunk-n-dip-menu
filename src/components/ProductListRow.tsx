@@ -15,7 +15,7 @@ export function ProductListRow({ item }: ProductListRowProps) {
     <button
       type="button"
       onClick={() => openProduct(item)}
-      className="group flex w-full items-center gap-3.5 rounded-2xl bg-white p-2.5 text-left sm:p-3 border border-[#2A1810]/[0.06] transition-all hover:border-[#B56E2E]/35 hover:shadow-[0_8px_24px_-12px_rgba(42,24,16,0.14)] active:scale-[0.99]"
+      className="glass-card group flex w-full items-center gap-3.5 rounded-2xl p-2.5 text-left sm:p-3 transition-all active:scale-[0.99]"
     >
       <FoodImage
         src={item.imageMedium || item.image}

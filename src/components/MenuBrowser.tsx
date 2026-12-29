@@ -70,7 +70,7 @@ export function MenuBrowser({ initialCategory, initialQuery = '' }: MenuBrowserP
       <div className="lg:grid lg:grid-cols-12 lg:gap-9">
         {/* Desktop Sticky Left Category Sidebar */}
         <aside className="hidden lg:col-span-3 lg:block">
-          <div className="sticky top-[4.5rem] max-h-[calc(100vh-6rem)] overflow-y-auto no-scrollbar rounded-[24px] bg-white/85 p-4 border border-[#2A1810]/[0.06]">
+          <div className="glass-card sticky top-[4.5rem] max-h-[calc(100vh-6rem)] overflow-y-auto no-scrollbar rounded-[24px] p-4">
             <div className="space-y-1">
               <button
                 type="button"

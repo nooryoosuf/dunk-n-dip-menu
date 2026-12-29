@@ -16,7 +16,7 @@ export function ProductCard({ item, compact = false }: ProductCardProps) {
     <button
       type="button"
       onClick={() => openProduct(item)}
-      className="group flex w-full flex-col overflow-hidden rounded-[22px] bg-white text-left border border-[#2A1810]/[0.06] transition-all duration-300 hover:-translate-y-0.5 hover:shadow-[0_14px_34px_-14px_rgba(42,24,16,0.16)] active:scale-[0.985] focus-visible:outline-2 focus-visible:outline-offset-2 focus-visible:outline-[#B56E2E]"
+      className="glass-card group flex w-full flex-col overflow-hidden rounded-[22px] text-left transition-all duration-300 hover:-translate-y-0.5 active:scale-[0.985] focus-visible:outline-2 focus-visible:outline-offset-2 focus-visible:outline-[#B56E2E]"
     >
       {/* Image Frame */}
       <div className={`relative w-full overflow-hidden ${compact ? 'aspect-[4/3]' : 'aspect-[4/4] sm:aspect-[4/3]'}`}>

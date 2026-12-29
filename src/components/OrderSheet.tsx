@@ -83,23 +83,23 @@ export function OrderSheet({ open, onClose }: OrderSheetProps) {
       ? 'translateY(105%)'
       : `translateY(${dragY}px)`;
 
-  const backdropOpacity =
-    phase === 'entering' || phase === 'closing'
-      ? 0
-      : Math.max(0.1, 1 - dragY / 360);
+  const backdropOpacity = phase === 'entering' || phase === 'closing' ? 0 : 1;
 
   return (
     <div
-      style={{
-        opacity: backdropOpacity,
-        transition: isDragging ? 'none' : 'opacity 260ms ease-out',
-      }}
-      className="fixed inset-0 z-50 flex items-end justify-center bg-[#2A1810]/40 backdrop-blur-[4px] sm:items-center sm:p-4"
+      className="fixed inset-0 z-50 flex items-end justify-center sm:items-center sm:p-4"
       role="dialog"
       aria-modal="true"
       aria-label="Order from Dunk N Dip"
-      onClick={onClose}
     >
+      <div
+        onClick={onClose}
+        style={{
+          opacity: backdropOpacity,
+          transition: 'opacity 260ms ease-out',
+        }}
+        className="absolute inset-0 bg-[#2A1810]/40 backdrop-blur-[4px]"
+      />
       <div
         onClick={(e) => e.stopPropagation()}
         onTouchStart={handleTouchStart}
@@ -111,7 +111,7 @@ export function OrderSheet({ open, onClose }: OrderSheetProps) {
             ? 'none'
             : 'transform 300ms cubic-bezier(0.32, 0.72, 0, 1)',
         }}
-        className="relative w-full max-w-md rounded-t-[28px] bg-[#FAF6F0] px-5 pt-3 pb-[max(1.5rem,env(safe-area-inset-bottom))] shadow-[0_-14px_44px_-10px_rgba(42,24,16,0.3)] border border-[#2A1810]/[0.08] sm:rounded-[28px] sm:p-6"
+        className="glass-sheet relative z-10 w-full max-w-md rounded-t-[28px] px-5 pt-3 pb-[max(1.5rem,env(safe-area-inset-bottom))] sm:rounded-[28px] sm:p-6"
       >
         <div className="mx-auto mb-4 h-1.5 w-11 rounded-full bg-[#2A1810]/15 sm:hidden" />
 

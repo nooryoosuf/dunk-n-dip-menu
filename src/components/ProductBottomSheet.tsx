@@ -142,23 +142,25 @@ export function ProductBottomSheet() {
 
   const sheetOpacity = isDesktop && (phase === 'entering' || phase === 'closing') ? 0 : 1;
 
-  const backdropOpacity =
-    phase === 'entering' || phase === 'closing'
-      ? 0
-      : Math.max(0.1, 1 - dragY / 380);
+  const backdropOpacity = phase === 'entering' || phase === 'closing' ? 0 : 1;
 
   return (
     <div
-      style={{
-        opacity: backdropOpacity,
-        transition: isDragging ? 'none' : 'opacity 260ms ease-out',
-      }}
-      className="fixed inset-0 z-50 flex items-end justify-center bg-[#2A1810]/42 backdrop-blur-[5px] md:items-center md:p-6"
+      className="fixed inset-0 z-50 flex items-end justify-center md:items-center md:p-6"
       role="dialog"
       aria-modal="true"
       aria-label={renderedItem.name}
-      onClick={closeProduct}
     >
+      {/* Independent Backdrop Layer — sheet itself never fades when swiped down */}
+      <div
+        onClick={closeProduct}
+        style={{
+          opacity: backdropOpacity,
+          transition: 'opacity 260ms ease-out',
+        }}
+        className="absolute inset-0 bg-[#2A1810]/42 backdrop-blur-[5px]"
+      />
+
       <div
         onClick={(e) => e.stopPropagation()}
         style={{
@@ -166,9 +168,11 @@ export function ProductBottomSheet() {
           opacity: sheetOpacity,
           transition: isDragging
             ? 'none'
-            : 'transform 300ms cubic-bezier(0.32, 0.72, 0, 1), opacity 220ms ease-out',
+            : isDesktop
+              ? 'transform 280ms cubic-bezier(0.32, 0.72, 0, 1), opacity 220ms ease-out'
+              : 'transform 300ms cubic-bezier(0.32, 0.72, 0, 1)',
         }}
-        className="relative flex max-h-[88vh] w-full max-w-[430px] flex-col overflow-hidden rounded-t-[28px] bg-[#FAF6F0] shadow-[0_20px_60px_-14px_rgba(42,24,16,0.38)] border border-[#2A1810]/[0.08] md:max-h-[600px] md:max-w-[780px] md:rounded-[30px]"
+        className="glass-sheet relative z-10 flex max-h-[88vh] w-full max-w-[430px] flex-col overflow-hidden rounded-t-[28px] md:max-h-[600px] md:max-w-[780px] md:rounded-[30px]"
       >
         {/* Mobile Swipeable Top Drag Handle */}
         <div
