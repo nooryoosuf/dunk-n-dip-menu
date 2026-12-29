@@ -233,7 +233,7 @@ export function MenuBrowser({ initialCategory, initialQuery = '' }: MenuBrowserP
               {groupedSections.map(({ category, items }) => (
                 <div key={category.slug} id={category.slug}>
                   <div className="mb-3.5 flex items-baseline justify-between border-b border-[#2A1810]/[0.07] pb-2">
-                    <h2 className="font-display text-xl font-medium text-[#2A1810] sm:text-2xl">
+                    <h2 className="font-display text-xl font-extrabold text-[#2A1810] sm:text-2xl">
                       {category.name}
                     </h2>
                     <span className="text-xs font-medium text-[#937C6D]">{items.length}</span>

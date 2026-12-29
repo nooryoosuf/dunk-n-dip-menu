@@ -65,7 +65,7 @@ export function ProductCard({ item, compact = false }: ProductCardProps) {
           <p className="text-[10px] font-semibold uppercase tracking-[0.12em] text-[#937C6D]">
             {item.categoryName}
           </p>
-          <h3 className="mt-1 font-display text-[15px] font-medium leading-snug text-[#2A1810] transition-colors group-hover:text-[#B56E2E] sm:text-[17px] line-clamp-2">
+          <h3 className="mt-1 font-display text-[15px] font-bold leading-snug text-[#2A1810] transition-colors group-hover:text-[#B56E2E] sm:text-[16px] line-clamp-2">
             {item.name}
           </h3>
           {item.description && !compact && (

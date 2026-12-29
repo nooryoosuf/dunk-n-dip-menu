@@ -20,7 +20,7 @@ export function HomePage() {
             <p className="text-[11px] font-semibold uppercase tracking-[0.16em] text-[#B56E2E]">
               Malé · Digital Menu
             </p>
-            <h1 className="mt-1 font-display text-3xl font-medium tracking-[-0.02em] text-[#2A1810] sm:text-5xl">
+            <h1 className="mt-1 font-display text-3xl font-extrabold tracking-[-0.02em] text-[#2A1810] sm:text-5xl">
               Dunk N Dip
             </h1>
           </div>
@@ -47,7 +47,7 @@ export function HomePage() {
               />
               <div className="pointer-events-none absolute inset-x-0 bottom-0 h-16 bg-gradient-to-t from-[#2A1810]/70 to-transparent" />
               <div className="absolute inset-x-2.5 bottom-2 flex items-baseline justify-between gap-2 text-white sm:inset-x-3.5 sm:bottom-3">
-                <span className="truncate font-display text-xs font-medium sm:text-sm">
+                <span className="truncate font-display text-xs font-bold sm:text-sm">
                   {item.name}
                 </span>
                 <span className="hidden shrink-0 text-xs font-semibold text-[#DFAD76] sm:inline">

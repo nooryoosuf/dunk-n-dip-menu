@@ -244,13 +244,13 @@ export function ProductBottomSheet() {
                 <p className="text-[10px] font-semibold uppercase tracking-[0.14em] text-[#B56E2E] md:text-[11px]">
                   {renderedItem.categoryName}
                 </p>
-                <h2 className="mt-0.5 font-display text-2xl font-medium leading-tight text-[#2A1810] md:mt-1.5 md:pr-8 md:text-3xl">
+                <h2 className="mt-0.5 font-display text-2xl font-extrabold leading-tight text-[#2A1810] md:mt-1.5 md:pr-8 md:text-3xl">
                   {renderedItem.name}
                 </h2>
               </div>
 
               <div className="shrink-0 text-right md:mt-3 md:flex md:items-baseline md:gap-2.5 md:text-left">
-                <p className="font-display text-xl font-medium text-[#2A1810] md:text-2xl">
+                <p className="font-display text-xl font-bold text-[#2A1810] md:text-2xl">
                   {formatMVR(displayedPrice)}
                 </p>
                 {renderedItem.halfPrice !== null && pizzaMode === 'whole' && (

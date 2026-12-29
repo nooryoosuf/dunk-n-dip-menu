@@ -29,7 +29,7 @@ export function ProductListRow({ item }: ProductListRowProps) {
 
       <div className="min-w-0 flex-1">
         <div className="flex items-center gap-1.5">
-          <h3 className="truncate font-display text-[15px] font-medium text-[#2A1810] transition-colors group-hover:text-[#B56E2E] sm:text-base">
+          <h3 className="truncate font-display text-[15px] font-bold text-[#2A1810] transition-colors group-hover:text-[#B56E2E] sm:text-base">
             {item.name}
           </h3>
           {item.isTopSeller && (
