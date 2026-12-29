@@ -1,8 +1,9 @@
-import { Flame, Sparkles, Star } from 'lucide-react';
+import { Sparkles, Star } from 'lucide-react';
 import type { MenuItem } from '../types/menu';
 import { formatMVR } from '../services/menuService';
 import { useProductSheet } from '../context/ProductSheetContext';
 import { FoodImage } from './FoodImage';
+import { SpiceIndicator } from './SpiceIndicator';
 
 interface ProductListRowProps {
   item: MenuItem;
@@ -42,7 +43,7 @@ export function ProductListRow({ item }: ProductListRowProps) {
             <Sparkles className="h-3.5 w-3.5 shrink-0 text-[#B56E2E]" aria-label="New" />
           )}
           {item.spiceLevel > 0 && (
-            <Flame className="h-3.5 w-3.5 shrink-0 text-[#B93829]" aria-label="Spicy" />
+            <SpiceIndicator level={item.spiceLevel} size="xs" className="shrink-0" />
           )}
         </div>
 

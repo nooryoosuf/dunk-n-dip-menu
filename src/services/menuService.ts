@@ -1,40 +1,35 @@
 import menuJson from '../data/menuData.json';
 import type { MenuCategory, MenuDataset, MenuGroup, MenuItem, ProductVariantOption } from '../types/menu';
 
-const dataset = menuJson as MenuDataset;
+const defaultDataset = menuJson as MenuDataset;
 
 export function getMenuDataset(): MenuDataset {
-  return dataset;
+  return defaultDataset;
 }
 
 export function getAllItems(): MenuItem[] {
-  return dataset.items;
+  return defaultDataset.items;
 }
 
 export function getCategories(): MenuCategory[] {
-  return dataset.categories;
+  return defaultDataset.categories;
 }
 
-export function getCategoryBySlug(slug: string): MenuCategory | undefined {
-  return dataset.categories.find((c) => c.slug === slug);
+export function getItemBySlug(slug: string, sourceItems: MenuItem[] = defaultDataset.items): MenuItem | undefined {
+  return sourceItems.find((i) => i.slug === slug);
 }
 
-export function getItemBySlug(slug: string): MenuItem | undefined {
-  return dataset.items.find((i) => i.slug === slug);
-}
-
-export function getItemsByCategory(categorySlug: string): MenuItem[] {
-  return dataset.items.filter((i) => i.categorySlug === categorySlug);
-}
-
-export function getTopSellers(prioritizePhotographed = true): MenuItem[] {
-  const sellers = dataset.items.filter((i) => i.isTopSeller);
+export function getTopSellers(
+  prioritizePhotographed = true,
+  sourceItems: MenuItem[] = defaultDataset.items
+): MenuItem[] {
+  const sellers = sourceItems.filter((i) => i.isTopSeller && !i.isOutOfStock);
   if (!prioritizePhotographed) return sellers;
   return [...sellers].sort((a, b) => Number(Boolean(b.image)) - Number(Boolean(a.image)));
 }
 
-export function getPizzas(): MenuItem[] {
-  return dataset.items.filter((i) => i.categorySlug === 'pizzas' && i.halfPrice !== null);
+export function getPizzas(sourceItems: MenuItem[] = defaultDataset.items): MenuItem[] {
+  return sourceItems.filter((i) => i.categorySlug === 'pizzas' && i.halfPrice !== null && !i.isOutOfStock);
 }
 
 export function formatMVR(amount: number): string {
@@ -49,31 +44,17 @@ export function getSpiceLabel(level: 0 | 1 | 2 | 3): string | null {
   return null;
 }
 
-/**
- * Discovers real product variants / pack sizes from the existing Dunk N Dip menu data
- * without inventing any prices or SKUs.
- */
-export function getVariantsForItem(item: MenuItem): ProductVariantOption[] {
-  // 1. Pizzas: Full vs Half & Half
+export function getVariantsForItem(
+  item: MenuItem,
+  sourceItems: MenuItem[] = defaultDataset.items
+): ProductVariantOption[] {
   if (item.categorySlug === 'pizzas' && item.halfPrice !== null) {
     return [
-      {
-        label: 'Whole Pizza',
-        sublabel: 'Full pie',
-        price: item.price,
-        active: true,
-      },
-      {
-        label: 'Half & Half',
-        sublabel: 'Per half price',
-        price: item.halfPrice,
-        isHalf: true,
-        active: false,
-      },
+      { label: 'Whole Pizza', sublabel: 'Full pie', price: item.price, active: true },
+      { label: 'Half & Half', sublabel: 'Per half price', price: item.halfPrice, isHalf: true, active: false },
     ];
   }
 
-  // 2. Mini Donut Packs: 12 pcs (Donut Pack) <-> 36 pcs (Party Pack)
   if (item.categorySlug === 'mini-donut-pack') {
     const baseName = item.name
       .replace(/Mini Donut Pack$/i, '')
@@ -82,7 +63,7 @@ export function getVariantsForItem(item: MenuItem): ProductVariantOption[] {
       .trim()
       .toLowerCase();
 
-    const siblings = dataset.items.filter((other) => {
+    const siblings = sourceItems.filter((other) => {
       if (other.categorySlug !== 'mini-donut-pack') return false;
       const otherBase = other.name
         .replace(/Mini Donut Pack$/i, '')
@@ -106,9 +87,8 @@ export function getVariantsForItem(item: MenuItem): ProductVariantOption[] {
     }
   }
 
-  // 3. Espresso shots
   if (item.categorySlug === 'hot-drinks') {
-    const shots = dataset.items
+    const shots = sourceItems
       .filter((i) => i.categorySlug === 'hot-drinks')
       .sort((a, b) => a.price - b.price);
     if (shots.length > 1) {
@@ -122,9 +102,8 @@ export function getVariantsForItem(item: MenuItem): ProductVariantOption[] {
     }
   }
 
-  // 4. Dirty Puddle Cake variants
   if (/dirty puddle cake/i.test(item.name)) {
-    const variants = dataset.items
+    const variants = sourceItems
       .filter((i) => /dirty puddle cake/i.test(i.name))
       .sort((a, b) => a.price - b.price);
     if (variants.length > 1) {
@@ -138,7 +117,6 @@ export function getVariantsForItem(item: MenuItem): ProductVariantOption[] {
     }
   }
 
-  // 5. Burger Single / Double pairings
   if (item.categorySlug === 'burgers-with-fries') {
     const pairKey = /korean/i.test(item.name)
       ? 'korean'
@@ -146,7 +124,7 @@ export function getVariantsForItem(item: MenuItem): ProductVariantOption[] {
         ? 'black-pepper'
         : 'classic';
 
-    const siblings = dataset.items
+    const siblings = sourceItems
       .filter((other) => {
         if (other.categorySlug !== 'burgers-with-fries') return false;
         const otherKey = /korean/i.test(other.name)
@@ -172,16 +150,19 @@ export function getVariantsForItem(item: MenuItem): ProductVariantOption[] {
   return [];
 }
 
-export function getRelatedItems(item: MenuItem, limit = 4): MenuItem[] {
-  const sameCategory = dataset.items
-    .filter((i) => i.categorySlug === item.categorySlug && i.id !== item.id)
+export function getRelatedItems(
+  item: MenuItem,
+  limit = 4,
+  sourceItems: MenuItem[] = defaultDataset.items
+): MenuItem[] {
+  const sameCategory = sourceItems
+    .filter((i) => i.categorySlug === item.categorySlug && i.id !== item.id && !i.isOutOfStock)
     .sort((a, b) => Number(Boolean(b.image)) - Number(Boolean(a.image)) || Number(b.isTopSeller) - Number(a.isTopSeller));
 
   const picked = sameCategory.slice(0, Math.max(2, limit - 1));
 
-  // Add a complementary pairing (e.g., Cold Drink for food/desserts, or Mini Donut for drinks)
   const pairingCategory = item.group === 'drinks' ? 'mini-donut-pack' : 'cold-drinks';
-  const pairing = dataset.items.find(
+  const pairing = sourceItems.find(
     (i) => i.categorySlug === pairingCategory && i.image && i.isTopSeller && !picked.some((p) => p.id === i.id)
   );
 
@@ -199,12 +180,19 @@ export interface MenuSearchFilters {
   onlyTopSellers?: boolean;
   onlySpicy?: boolean;
   onlyNew?: boolean;
+  includeOutOfStock?: boolean;
 }
 
-export function filterMenuItems(filters: MenuSearchFilters): MenuItem[] {
+export function filterMenuItems(
+  filters: MenuSearchFilters,
+  sourceItems: MenuItem[] = defaultDataset.items
+): MenuItem[] {
   const q = (filters.query || '').trim().toLowerCase();
 
-  return dataset.items.filter((item) => {
+  return sourceItems.filter((item) => {
+    if (!filters.includeOutOfStock && item.isOutOfStock) {
+      return false;
+    }
     if (filters.categorySlug && filters.categorySlug !== 'all' && item.categorySlug !== filters.categorySlug) {
       return false;
     }

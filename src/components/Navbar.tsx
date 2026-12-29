@@ -1,7 +1,7 @@
 import { Link, useLocation, useNavigate } from 'react-router-dom';
 import { Search, Star } from 'lucide-react';
 import { BRAND } from '../data/brand';
-import { getCategories } from '../services/menuService';
+import { useMenuData } from '../context/MenuDataContext';
 import { useMenuFilter } from '../context/MenuFilterContext';
 
 interface NavbarProps {
@@ -11,7 +11,7 @@ interface NavbarProps {
 export function Navbar({ onOpenSearch }: NavbarProps) {
   const location = useLocation();
   const navigate = useNavigate();
-  const categories = getCategories();
+  const { categories } = useMenuData();
   const { selectedCategory, setSelectedCategory, onlyPopular, setOnlyPopular } = useMenuFilter();
 
   const isHalfPage = location.pathname.startsWith('/half-and-half');

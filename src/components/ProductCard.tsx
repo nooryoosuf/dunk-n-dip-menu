@@ -1,8 +1,9 @@
-import { Flame, Sparkles, Star } from 'lucide-react';
+import { Sparkles, Star } from 'lucide-react';
 import type { MenuItem } from '../types/menu';
 import { formatMVR } from '../services/menuService';
 import { useProductSheet } from '../context/ProductSheetContext';
 import { FoodImage } from './FoodImage';
+import { SpiceIndicator } from './SpiceIndicator';
 
 interface ProductCardProps {
   item: MenuItem;
@@ -48,12 +49,8 @@ export function ProductCard({ item, compact = false }: ProductCardProps) {
           </div>
 
           {item.spiceLevel > 0 && (
-            <span
-              className="liquid-glass-pill inline-flex items-center gap-0.5 rounded-full px-2 py-1 text-[10px] font-semibold text-[#B93829]"
-              title={item.spiceLevel === 3 ? 'Extra Spicy' : item.spiceLevel === 2 ? 'Very Spicy' : 'Spicy'}
-            >
-              <Flame className="h-3 w-3 fill-[#B93829]/20" />
-              {item.spiceLevel > 1 && <span>{item.spiceLevel === 3 ? 'Hot' : 'Spicy'}</span>}
+            <span className="liquid-glass-pill inline-flex items-center rounded-full px-2 py-1">
+              <SpiceIndicator level={item.spiceLevel} size="xs" />
             </span>
           )}
         </div>

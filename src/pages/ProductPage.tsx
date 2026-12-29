@@ -1,23 +1,25 @@
 import { useEffect, useMemo, useState } from 'react';
 import { Link, useNavigate, useParams } from 'react-router-dom';
-import { ArrowLeft, Flame, Pizza, Sparkles, Star } from 'lucide-react';
+import { ArrowLeft, Pizza, Sparkles, Star } from 'lucide-react';
 import {
   formatMVR,
   getItemBySlug,
   getRelatedItems,
-  getSpiceLabel,
   getVariantsForItem,
 } from '../services/menuService';
+import { useMenuData } from '../context/MenuDataContext';
 import { FoodImage } from '../components/FoodImage';
 import { ProductCard } from '../components/ProductCard';
+import { SpiceIndicator } from '../components/SpiceIndicator';
 
 export function ProductPage() {
   const { slug } = useParams<{ slug: string }>();
   const navigate = useNavigate();
+  const { items: allItems } = useMenuData();
 
-  const item = slug ? getItemBySlug(slug) : undefined;
-  const variants = useMemo(() => (item ? getVariantsForItem(item) : []), [item]);
-  const related = useMemo(() => (item ? getRelatedItems(item, 4) : []), [item]);
+  const item = slug ? getItemBySlug(slug, allItems) : undefined;
+  const variants = useMemo(() => (item ? getVariantsForItem(item, allItems) : []), [item, allItems]);
+  const related = useMemo(() => (item ? getRelatedItems(item, 4, allItems) : []), [item, allItems]);
 
   const [selectedPizzaMode, setSelectedPizzaMode] = useState<'whole' | 'half'>('whole');
 
@@ -41,7 +43,6 @@ export function ProductPage() {
     );
   }
 
-  const spiceLabel = getSpiceLabel(item.spiceLevel);
   const displayedPrice =
     item.halfPrice !== null && selectedPizzaMode === 'half' ? item.halfPrice : item.price;
 
@@ -87,10 +88,9 @@ export function ProductPage() {
                   New
                 </span>
               )}
-              {spiceLabel && (
-                <span className="liquid-glass-pill inline-flex items-center gap-1 rounded-full px-2.5 py-1 text-[11px] font-semibold text-[#B93829]">
-                  <Flame className="h-3 w-3 fill-[#B93829]/20" />
-                  {spiceLabel}
+              {item.spiceLevel > 0 && (
+                <span className="liquid-glass-pill inline-flex items-center rounded-full px-2.5 py-1 text-[11px]">
+                  <SpiceIndicator level={item.spiceLevel} showLabel size="xs" />
                 </span>
               )}
             </div>

@@ -1,17 +1,19 @@
 import { useEffect, useMemo, useRef, useState } from 'react';
 import { Link } from 'react-router-dom';
-import { Flame, Pizza, Sparkles, Star, X } from 'lucide-react';
+import { Pizza, Sparkles, Star, X } from 'lucide-react';
 import { useProductSheet } from '../context/ProductSheetContext';
+import { useMenuData } from '../context/MenuDataContext';
 import {
   formatMVR,
   getItemBySlug,
-  getSpiceLabel,
   getVariantsForItem,
 } from '../services/menuService';
 import { FoodImage } from './FoodImage';
+import { SpiceIndicator } from './SpiceIndicator';
 
 export function ProductBottomSheet() {
   const { activeItem, openProduct, closeProduct } = useProductSheet();
+  const { items: allItems } = useMenuData();
 
   const [renderedItem, setRenderedItem] = useState(activeItem);
   const [phase, setPhase] = useState<'entering' | 'open' | 'closing'>('open');
@@ -89,13 +91,12 @@ export function ProductBottomSheet() {
   }, [renderedItem, closeProduct]);
 
   const variants = useMemo(
-    () => (renderedItem ? getVariantsForItem(renderedItem) : []),
-    [renderedItem]
+    () => (renderedItem ? getVariantsForItem(renderedItem, allItems) : []),
+    [renderedItem, allItems]
   );
 
   if (!renderedItem) return null;
 
-  const spiceLabel = getSpiceLabel(renderedItem.spiceLevel);
   const displayedPrice =
     renderedItem.halfPrice !== null && pizzaMode === 'half'
       ? renderedItem.halfPrice
@@ -232,10 +233,9 @@ export function ProductBottomSheet() {
                   New
                 </span>
               )}
-              {spiceLabel && (
-                <span className="liquid-glass-pill inline-flex items-center gap-1 rounded-full px-2.5 py-1 text-[11px] font-semibold text-[#B93829]">
-                  <Flame className="h-3 w-3 fill-[#B93829]/20" />
-                  {spiceLabel}
+              {renderedItem.spiceLevel > 0 && (
+                <span className="liquid-glass-pill inline-flex items-center rounded-full px-2.5 py-1 text-[11px]">
+                  <SpiceIndicator level={renderedItem.spiceLevel} showLabel size="xs" />
                 </span>
               )}
             </div>
@@ -292,7 +292,7 @@ export function ProductBottomSheet() {
                           if (renderedItem.categorySlug === 'pizzas') {
                             setPizzaMode(variant.isHalf ? 'half' : 'whole');
                           } else if (variant.slug && variant.slug !== renderedItem.slug) {
-                            const nextItem = getItemBySlug(variant.slug);
+                            const nextItem = getItemBySlug(variant.slug, allItems);
                             if (nextItem) openProduct(nextItem);
                           }
                         }}

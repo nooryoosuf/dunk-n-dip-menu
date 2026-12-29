@@ -1,9 +1,11 @@
 import { useEffect, useMemo, useRef, useState } from 'react';
 import { Link } from 'react-router-dom';
-import { ArrowRight, Flame, Search, Star, X } from 'lucide-react';
+import { ArrowRight, Search, Star, X } from 'lucide-react';
 import { filterMenuItems, formatMVR, getTopSellers } from '../services/menuService';
+import { useMenuData } from '../context/MenuDataContext';
 import { useProductSheet } from '../context/ProductSheetContext';
 import { FoodImage } from './FoodImage';
+import { SpiceIndicator } from './SpiceIndicator';
 
 interface SearchOverlayProps {
   open: boolean;
@@ -22,6 +24,7 @@ const QUICK_TAGS = [
 ];
 
 export function SearchOverlay({ open, onClose }: SearchOverlayProps) {
+  const { items: allItems } = useMenuData();
   const { openProduct } = useProductSheet();
   const [query, setQuery] = useState('');
   const inputRef = useRef<HTMLInputElement>(null);
@@ -45,10 +48,10 @@ export function SearchOverlay({ open, onClose }: SearchOverlayProps) {
 
   const results = useMemo(() => {
     if (!query.trim()) {
-      return getTopSellers(true).slice(0, 8);
+      return getTopSellers(true, allItems).slice(0, 8);
     }
-    return filterMenuItems({ query }).slice(0, 24);
-  }, [query]);
+    return filterMenuItems({ query }, allItems).slice(0, 24);
+  }, [query, allItems]);
 
   if (!open) return null;
 
@@ -166,7 +169,7 @@ export function SearchOverlay({ open, onClose }: SearchOverlayProps) {
                         <Star className="h-3 w-3 shrink-0 fill-[#B56E2E] text-[#B56E2E]" />
                       )}
                       {item.spiceLevel > 0 && (
-                        <Flame className="h-3 w-3 shrink-0 text-[#B93829]" />
+                        <SpiceIndicator level={item.spiceLevel} size="xs" className="shrink-0" />
                       )}
                     </div>
                     <p className="truncate font-display text-sm font-medium text-[#2A1810] group-hover:text-[#B56E2E]">

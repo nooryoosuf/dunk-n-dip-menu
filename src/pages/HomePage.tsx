@@ -1,14 +1,16 @@
 import { formatMVR, getItemBySlug } from '../services/menuService';
+import { useMenuData } from '../context/MenuDataContext';
 import { useProductSheet } from '../context/ProductSheetContext';
 import { FoodImage } from '../components/FoodImage';
 import { MenuBrowser } from '../components/MenuBrowser';
 
 export function HomePage() {
+  const { items } = useMenuData();
   const { openProduct } = useProductSheet();
   const heroItems = [
-    getItemBySlug('signature-mini-donut-pack'),
-    getItemBySlug('dunk-signature-beef-pizza'),
-    getItemBySlug('biscoff-cheesecake'),
+    getItemBySlug('signature-mini-donut-pack', items),
+    getItemBySlug('dunk-signature-beef-pizza', items),
+    getItemBySlug('biscoff-cheesecake', items),
   ].filter((i): i is NonNullable<typeof i> => Boolean(i));
 
   return (

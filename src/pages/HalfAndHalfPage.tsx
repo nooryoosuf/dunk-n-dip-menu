@@ -1,11 +1,14 @@
 import { useEffect, useMemo, useState } from 'react';
 import { useSearchParams } from 'react-router-dom';
-import { ArrowLeftRight, Check, Flame, Search, Shuffle, Star } from 'lucide-react';
+import { ArrowLeftRight, Check, Search, Shuffle, Star } from 'lucide-react';
 import { formatMVR, getPizzas } from '../services/menuService';
+import { useMenuData } from '../context/MenuDataContext';
 import { FoodImage } from '../components/FoodImage';
+import { SpiceIndicator } from '../components/SpiceIndicator';
 
 export function HalfAndHalfPage() {
-  const pizzas = useMemo(() => getPizzas(), []);
+  const { items: allItems } = useMenuData();
+  const pizzas = useMemo(() => getPizzas(allItems), [allItems]);
   const [searchParams] = useSearchParams();
 
   const defaultFirst = useMemo(() => {
@@ -312,7 +315,7 @@ export function HalfAndHalfPage() {
                     <Star className="h-3 w-3 shrink-0 fill-[#B56E2E] text-[#B56E2E]" />
                   )}
                   {pizza.spiceLevel > 0 && (
-                    <Flame className="h-3 w-3 shrink-0 text-[#B93829]" />
+                    <SpiceIndicator level={pizza.spiceLevel} size="xs" className="shrink-0" />
                   )}
                 </div>
                 {pizza.description && (

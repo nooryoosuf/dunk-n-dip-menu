@@ -8,10 +8,12 @@ import { ProductBottomSheet } from './components/ProductBottomSheet';
 import { OrderSheet } from './components/OrderSheet';
 import { ProductSheetProvider } from './context/ProductSheetContext';
 import { MenuFilterProvider } from './context/MenuFilterContext';
+import { MenuDataProvider } from './context/MenuDataContext';
 import { HomePage } from './pages/HomePage';
 import { MenuPage } from './pages/MenuPage';
 import { ProductPage } from './pages/ProductPage';
 import { HalfAndHalfPage } from './pages/HalfAndHalfPage';
+import { AdminPage } from './pages/AdminPage';
 
 function ScrollToTop() {
   const { pathname } = useLocation();
@@ -22,11 +24,14 @@ function ScrollToTop() {
 }
 
 function AppShell() {
+  const location = useLocation();
+  const isAdmin = location.pathname.startsWith('/admin');
+
   const [searchOpen, setSearchOpen] = useState(false);
   const [orderOpen, setOrderOpen] = useState(false);
 
-  // Global Cmd+K / Ctrl+K shortcut for Search Overlay
   useEffect(() => {
+    if (isAdmin) return;
     const onKeyDown = (e: KeyboardEvent) => {
       if ((e.metaKey || e.ctrlKey) && e.key.toLowerCase() === 'k') {
         e.preventDefault();
@@ -35,7 +40,16 @@ function AppShell() {
     };
     window.addEventListener('keydown', onKeyDown);
     return () => window.removeEventListener('keydown', onKeyDown);
-  }, []);
+  }, [isAdmin]);
+
+  if (isAdmin) {
+    return (
+      <>
+        <ScrollToTop />
+        <AdminPage />
+      </>
+    );
+  }
 
   return (
     <div className="flex min-h-screen flex-col bg-[#FAF6F0] text-[#2A1810]">
@@ -67,11 +81,13 @@ function AppShell() {
 export default function App() {
   return (
     <HashRouter>
-      <MenuFilterProvider>
-        <ProductSheetProvider>
-          <AppShell />
-        </ProductSheetProvider>
-      </MenuFilterProvider>
+      <MenuDataProvider>
+        <MenuFilterProvider>
+          <ProductSheetProvider>
+            <AppShell />
+          </ProductSheetProvider>
+        </MenuFilterProvider>
+      </MenuDataProvider>
     </HashRouter>
   );
 }

@@ -1,7 +1,8 @@
 import { useEffect, useMemo } from 'react';
 import { Link } from 'react-router-dom';
 import { Flame, LayoutGrid, List, Pizza, Star } from 'lucide-react';
-import { filterMenuItems, getCategories } from '../services/menuService';
+import { filterMenuItems } from '../services/menuService';
+import { useMenuData } from '../context/MenuDataContext';
 import { useMenuFilter } from '../context/MenuFilterContext';
 import { ProductCard } from './ProductCard';
 import { ProductListRow } from './ProductListRow';
@@ -19,7 +20,7 @@ const SIDEBAR_GROUPS: { id: MenuGroup; label: string }[] = [
 ];
 
 export function MenuBrowser({ initialCategory, initialQuery = '' }: MenuBrowserProps) {
-  const categories = getCategories();
+  const { categories, items: allItems } = useMenuData();
   const {
     selectedCategory,
     setSelectedCategory,
@@ -39,13 +40,16 @@ export function MenuBrowser({ initialCategory, initialQuery = '' }: MenuBrowserP
   }, [initialCategory, setSelectedCategory, setOnlyPopular]);
 
   const filteredItems = useMemo(() => {
-    return filterMenuItems({
-      query: initialQuery,
-      categorySlug: selectedCategory === 'all' ? 'all' : selectedCategory,
-      onlyTopSellers: onlyPopular,
-      onlySpicy,
-    });
-  }, [initialQuery, selectedCategory, onlyPopular, onlySpicy]);
+    return filterMenuItems(
+      {
+        query: initialQuery,
+        categorySlug: selectedCategory === 'all' ? 'all' : selectedCategory,
+        onlyTopSellers: onlyPopular,
+        onlySpicy,
+      },
+      allItems
+    );
+  }, [initialQuery, selectedCategory, onlyPopular, onlySpicy, allItems]);
 
   const groupedSections = useMemo(() => {
     const map = new Map<string, typeof filteredItems>();
@@ -82,7 +86,7 @@ export function MenuBrowser({ initialCategory, initialQuery = '' }: MenuBrowserP
                 }`}
               >
                 <span>All Menu</span>
-                <span className="text-xs opacity-65">154</span>
+                <span className="text-xs opacity-65">{allItems.filter((i) => !i.isOutOfStock).length}</span>
               </button>
 
               <button
