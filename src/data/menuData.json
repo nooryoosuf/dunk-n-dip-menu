@@ -4,8 +4,8 @@
   "stats": {
     "totalItems": 154,
     "totalCategories": 17,
-    "itemsWithImages": 71,
-    "itemsMissingImages": 83,
+    "itemsWithImages": 0,
+    "itemsMissingImages": 154,
     "topSellersCount": 52,
     "halfAndHalfCount": 41
   },
@@ -16,7 +16,7 @@
       "name": "Cold Drinks",
       "group": "drinks",
       "count": 11,
-      "coverImage": "https://dunkndip.mv/wp-content/uploads/2025/07/Strawberry-Mojito-.jpg"
+      "coverImage": null
     },
     {
       "id": 23,
@@ -32,7 +32,7 @@
       "name": "Mini Donut Pack",
       "group": "desserts",
       "count": 16,
-      "coverImage": "https://dunkndip.mv/wp-content/uploads/2025/07/Signature-Mini-Donut-Pack.jpg"
+      "coverImage": null
     },
     {
       "id": 9,
@@ -40,7 +40,7 @@
       "name": "Belgian Brownie",
       "group": "desserts",
       "count": 6,
-      "coverImage": "https://dunkndip.mv/wp-content/uploads/2025/07/Belgian-Classic-Brownie-1.jpg"
+      "coverImage": null
     },
     {
       "id": 10,
@@ -48,7 +48,7 @@
       "name": "Trayzy",
       "group": "desserts",
       "count": 7,
-      "coverImage": "https://dunkndip.mv/wp-content/uploads/2025/07/Belgian-Signature-Trayzy-.jpg"
+      "coverImage": null
     },
     {
       "id": 33,
@@ -56,7 +56,7 @@
       "name": "Cake",
       "group": "desserts",
       "count": 5,
-      "coverImage": "https://dunkndip.mv/wp-content/uploads/2025/07/Biscoff-Cheesecake.jpg"
+      "coverImage": null
     },
     {
       "id": 13,
@@ -64,7 +64,7 @@
       "name": "Waffles",
       "group": "desserts",
       "count": 3,
-      "coverImage": "https://dunkndip.mv/wp-content/uploads/2025/07/Belgian-Chocolate-Waffles.jpg"
+      "coverImage": null
     },
     {
       "id": 14,
@@ -72,7 +72,7 @@
       "name": "Pizzas",
       "group": "food",
       "count": 41,
-      "coverImage": "https://dunkndip.mv/wp-content/uploads/2025/07/Fried-Chicken-Fantasy-Pizza.jpg"
+      "coverImage": null
     },
     {
       "id": 15,
@@ -80,7 +80,7 @@
       "name": "Chicken Wings",
       "group": "food",
       "count": 3,
-      "coverImage": "https://dunkndip.mv/wp-content/uploads/2025/07/Spicy-Korean-Bbq-Chicken-Wings.jpg"
+      "coverImage": null
     },
     {
       "id": 16,
@@ -96,7 +96,7 @@
       "name": "Burgers with Fries",
       "group": "food",
       "count": 6,
-      "coverImage": "https://dunkndip.mv/wp-content/uploads/2025/07/Double-Cheese-Chicken-Burger-.jpg"
+      "coverImage": null
     },
     {
       "id": 18,
@@ -104,7 +104,7 @@
       "name": "Chicken Strips",
       "group": "food",
       "count": 4,
-      "coverImage": "https://dunkndip.mv/wp-content/uploads/2025/07/Introducing-Fried-Chicken-Strips-with-Korean-bbq-sauce-Black-pepper-sauce-Classic-bbq-sauce-.jpg"
+      "coverImage": null
     },
     {
       "id": 19,
@@ -112,7 +112,7 @@
       "name": "Kebab with Fries",
       "group": "food",
       "count": 13,
-      "coverImage": "https://dunkndip.mv/wp-content/uploads/2025/07/Dunk-Mix-Kebab.jpg"
+      "coverImage": null
     },
     {
       "id": 34,
@@ -128,7 +128,7 @@
       "name": "Dirty Fries",
       "group": "food",
       "count": 13,
-      "coverImage": "https://dunkndip.mv/wp-content/uploads/2025/07/Dunk-Signature-Dirty-Fries-.jpg"
+      "coverImage": null
     },
     {
       "id": 21,
@@ -136,7 +136,7 @@
       "name": "Submarine",
       "group": "food",
       "count": 8,
-      "coverImage": "https://dunkndip.mv/wp-content/uploads/2025/07/Signatire-Beef-Sub.jpg"
+      "coverImage": null
     },
     {
       "id": 22,
@@ -144,7 +144,7 @@
       "name": "Packs / Deals",
       "group": "food",
       "count": 8,
-      "coverImage": "https://dunkndip.mv/wp-content/uploads/2025/07/Dunk-Family-Mood.jpg"
+      "coverImage": null
     }
   ],
   "items": [
@@ -523,8 +523,8 @@
       "isNew": false,
       "isOutOfStock": false,
       "spiceLevel": 0,
-      "image": "https://dunkndip.mv/wp-content/uploads/2025/07/Dunk-Family-Mood.jpg",
-      "imageMedium": "https://dunkndip.mv/wp-content/uploads/2025/07/Dunk-Family-Mood-768x767.jpg",
+      "image": null,
+      "imageMedium": null,
       "featuredMediaId": 434,
       "sourceUrl": "https://dunkndip.mv/restaurant-menu-item/dunk-family-mood/"
     },
@@ -542,8 +542,8 @@
       "isNew": false,
       "isOutOfStock": false,
       "spiceLevel": 0,
-      "image": "https://dunkndip.mv/wp-content/uploads/2025/07/Dunk-Feast.jpg",
-      "imageMedium": "https://dunkndip.mv/wp-content/uploads/2025/07/Dunk-Feast-768x768.jpg",
+      "image": null,
+      "imageMedium": null,
       "featuredMediaId": 435,
       "sourceUrl": "https://dunkndip.mv/restaurant-menu-item/dunk-feast/"
     },
@@ -561,8 +561,8 @@
       "isNew": false,
       "isOutOfStock": false,
       "spiceLevel": 1,
-      "image": "https://dunkndip.mv/wp-content/uploads/2025/07/Signatire-Beef-Sub.jpg",
-      "imageMedium": "https://dunkndip.mv/wp-content/uploads/2025/07/Signatire-Beef-Sub-768x922.jpg",
+      "image": null,
+      "imageMedium": null,
       "featuredMediaId": 516,
       "sourceUrl": "https://dunkndip.mv/restaurant-menu-item/dunk-signature-beef-sub/"
     },
@@ -580,8 +580,8 @@
       "isNew": false,
       "isOutOfStock": false,
       "spiceLevel": 1,
-      "image": "https://dunkndip.mv/wp-content/uploads/2025/07/Dunk-Signature-Chicken-Sub-.jpg",
-      "imageMedium": "https://dunkndip.mv/wp-content/uploads/2025/07/Dunk-Signature-Chicken-Sub--768x959.jpg",
+      "image": null,
+      "imageMedium": null,
       "featuredMediaId": 437,
       "sourceUrl": "https://dunkndip.mv/restaurant-menu-item/dunk-signature-chicken-sub/"
     },
@@ -599,8 +599,8 @@
       "isNew": false,
       "isOutOfStock": false,
       "spiceLevel": 1,
-      "image": "https://dunkndip.mv/wp-content/uploads/2025/07/hot-shicken.jpeg",
-      "imageMedium": "https://dunkndip.mv/wp-content/uploads/2025/07/hot-shicken-768x960.jpeg",
+      "image": null,
+      "imageMedium": null,
       "featuredMediaId": 438,
       "sourceUrl": "https://dunkndip.mv/restaurant-menu-item/hot-chicken-sub/"
     },
@@ -618,8 +618,8 @@
       "isNew": false,
       "isOutOfStock": false,
       "spiceLevel": 2,
-      "image": "https://dunkndip.mv/wp-content/uploads/2025/07/Dunk-Signature-Chicken-Sub-.jpg",
-      "imageMedium": "https://dunkndip.mv/wp-content/uploads/2025/07/Dunk-Signature-Chicken-Sub--768x959.jpg",
+      "image": null,
+      "imageMedium": null,
       "featuredMediaId": 437,
       "sourceUrl": "https://dunkndip.mv/restaurant-menu-item/kulhi-beef-sub/"
     },
@@ -637,8 +637,8 @@
       "isNew": false,
       "isOutOfStock": false,
       "spiceLevel": 2,
-      "image": "https://dunkndip.mv/wp-content/uploads/2025/07/Dunk-Signature-Beef-Sub.jpg",
-      "imageMedium": "https://dunkndip.mv/wp-content/uploads/2025/07/Dunk-Signature-Beef-Sub-768x960.jpg",
+      "image": null,
+      "imageMedium": null,
       "featuredMediaId": 436,
       "sourceUrl": "https://dunkndip.mv/restaurant-menu-item/kulhi-chicken-sub/"
     },
@@ -656,8 +656,8 @@
       "isNew": false,
       "isOutOfStock": false,
       "spiceLevel": 0,
-      "image": "https://dunkndip.mv/wp-content/uploads/2025/07/Dunk-Signature-Chicken-Sub-.jpg",
-      "imageMedium": "https://dunkndip.mv/wp-content/uploads/2025/07/Dunk-Signature-Chicken-Sub--768x959.jpg",
+      "image": null,
+      "imageMedium": null,
       "featuredMediaId": 437,
       "sourceUrl": "https://dunkndip.mv/restaurant-menu-item/beef-sub/"
     },
@@ -789,8 +789,8 @@
       "isNew": false,
       "isOutOfStock": false,
       "spiceLevel": 0,
-      "image": "https://dunkndip.mv/wp-content/uploads/2025/07/Fried-Chicken-Dirty-Fries.jpg",
-      "imageMedium": "https://dunkndip.mv/wp-content/uploads/2025/07/Fried-Chicken-Dirty-Fries-768x960.jpg",
+      "image": null,
+      "imageMedium": null,
       "featuredMediaId": 518,
       "sourceUrl": "https://dunkndip.mv/restaurant-menu-item/fried-chicken-dirty-fries/"
     },
@@ -846,8 +846,8 @@
       "isNew": false,
       "isOutOfStock": false,
       "spiceLevel": 2,
-      "image": "https://dunkndip.mv/wp-content/uploads/2025/07/Dunk-Signature-Dirty-Fries-.jpg",
-      "imageMedium": "https://dunkndip.mv/wp-content/uploads/2025/07/Dunk-Signature-Dirty-Fries--768x855.jpg",
+      "image": null,
+      "imageMedium": null,
       "featuredMediaId": 517,
       "sourceUrl": "https://dunkndip.mv/restaurant-menu-item/dunk-signature-dirty-fries/"
     },
@@ -865,8 +865,8 @@
       "isNew": false,
       "isOutOfStock": false,
       "spiceLevel": 2,
-      "image": "https://dunkndip.mv/wp-content/uploads/2025/07/Dunk-Dirty-Fries-–-Chicken.jpg",
-      "imageMedium": "https://dunkndip.mv/wp-content/uploads/2025/07/Dunk-Dirty-Fries-–-Chicken-768x960.jpg",
+      "image": null,
+      "imageMedium": null,
       "featuredMediaId": 521,
       "sourceUrl": "https://dunkndip.mv/restaurant-menu-item/dunk-dirty-fries-chicken/"
     },
@@ -884,8 +884,8 @@
       "isNew": false,
       "isOutOfStock": false,
       "spiceLevel": 2,
-      "image": "https://dunkndip.mv/wp-content/uploads/2025/07/Dunk-Dirty-Fries-–-Beef.jpg",
-      "imageMedium": "https://dunkndip.mv/wp-content/uploads/2025/07/Dunk-Dirty-Fries-–-Beef-768x960.jpg",
+      "image": null,
+      "imageMedium": null,
       "featuredMediaId": 520,
       "sourceUrl": "https://dunkndip.mv/restaurant-menu-item/dunk-dirty-fries-beef/"
     },
@@ -941,8 +941,8 @@
       "isNew": false,
       "isOutOfStock": false,
       "spiceLevel": 1,
-      "image": "https://dunkndip.mv/wp-content/uploads/2025/07/Dunk-Mix-Kebab.jpg",
-      "imageMedium": "https://dunkndip.mv/wp-content/uploads/2025/07/Dunk-Mix-Kebab-768x1151.jpg",
+      "image": null,
+      "imageMedium": null,
       "featuredMediaId": 522,
       "sourceUrl": "https://dunkndip.mv/restaurant-menu-item/dunk-mix-kebab/"
     },
@@ -960,8 +960,8 @@
       "isNew": false,
       "isOutOfStock": false,
       "spiceLevel": 2,
-      "image": "https://dunkndip.mv/wp-content/uploads/2025/07/Signature-Beef-Kebab-1.jpg",
-      "imageMedium": "https://dunkndip.mv/wp-content/uploads/2025/07/Signature-Beef-Kebab-1-768x1151.jpg",
+      "image": null,
+      "imageMedium": null,
       "featuredMediaId": 523,
       "sourceUrl": "https://dunkndip.mv/restaurant-menu-item/signature-beef-kebab/"
     },
@@ -979,8 +979,8 @@
       "isNew": false,
       "isOutOfStock": false,
       "spiceLevel": 2,
-      "image": "https://dunkndip.mv/wp-content/uploads/2025/07/Signature-Chicken-Kebab.jpg",
-      "imageMedium": "https://dunkndip.mv/wp-content/uploads/2025/07/Signature-Chicken-Kebab-768x1151.jpg",
+      "image": null,
+      "imageMedium": null,
       "featuredMediaId": 524,
       "sourceUrl": "https://dunkndip.mv/restaurant-menu-item/signature-chicken-kebab/"
     },
@@ -1017,8 +1017,8 @@
       "isNew": false,
       "isOutOfStock": false,
       "spiceLevel": 0,
-      "image": "https://dunkndip.mv/wp-content/uploads/2025/07/Black-Pepper-Beef-Kebab.jpg",
-      "imageMedium": "https://dunkndip.mv/wp-content/uploads/2025/07/Black-Pepper-Beef-Kebab-768x970.jpg",
+      "image": null,
+      "imageMedium": null,
       "featuredMediaId": 472,
       "sourceUrl": "https://dunkndip.mv/restaurant-menu-item/black-pepper-beef-kebab/"
     },
@@ -1055,8 +1055,8 @@
       "isNew": false,
       "isOutOfStock": false,
       "spiceLevel": 0,
-      "image": "https://dunkndip.mv/wp-content/uploads/2025/07/Bbq-Beef-Kebab.jpg",
-      "imageMedium": "https://dunkndip.mv/wp-content/uploads/2025/07/Bbq-Beef-Kebab-768x970.jpg",
+      "image": null,
+      "imageMedium": null,
       "featuredMediaId": 471,
       "sourceUrl": "https://dunkndip.mv/restaurant-menu-item/bbq-beef-kebab/"
     },
@@ -1074,8 +1074,8 @@
       "isNew": false,
       "isOutOfStock": false,
       "spiceLevel": 0,
-      "image": "https://dunkndip.mv/wp-content/uploads/2025/07/Bbq-Chicken-Kebab.png",
-      "imageMedium": "https://dunkndip.mv/wp-content/uploads/2025/07/Bbq-Chicken-Kebab-768x961.png",
+      "image": null,
+      "imageMedium": null,
       "featuredMediaId": 474,
       "sourceUrl": "https://dunkndip.mv/restaurant-menu-item/bbq-chicken-kebab/"
     },
@@ -1093,8 +1093,8 @@
       "isNew": false,
       "isOutOfStock": false,
       "spiceLevel": 2,
-      "image": "https://dunkndip.mv/wp-content/uploads/2025/07/Dunk-Beef-Kebab.jpg",
-      "imageMedium": "https://dunkndip.mv/wp-content/uploads/2025/07/Dunk-Beef-Kebab-768x1151.jpg",
+      "image": null,
+      "imageMedium": null,
       "featuredMediaId": 526,
       "sourceUrl": "https://dunkndip.mv/restaurant-menu-item/dunk-beef-kebab/"
     },
@@ -1112,8 +1112,8 @@
       "isNew": false,
       "isOutOfStock": false,
       "spiceLevel": 2,
-      "image": "https://dunkndip.mv/wp-content/uploads/2025/07/Dunk-Chicken-Kebab.jpg",
-      "imageMedium": "https://dunkndip.mv/wp-content/uploads/2025/07/Dunk-Chicken-Kebab-768x1023.jpg",
+      "image": null,
+      "imageMedium": null,
       "featuredMediaId": 527,
       "sourceUrl": "https://dunkndip.mv/restaurant-menu-item/dunk-chicken-kebab/"
     },
@@ -1169,8 +1169,8 @@
       "isNew": false,
       "isOutOfStock": false,
       "spiceLevel": 0,
-      "image": "https://dunkndip.mv/wp-content/uploads/2025/07/Introducing-Fried-Chicken-Strips-with-Korean-bbq-sauce-Black-pepper-sauce-Classic-bbq-sauce-.jpg",
-      "imageMedium": "https://dunkndip.mv/wp-content/uploads/2025/07/Introducing-Fried-Chicken-Strips-with-Korean-bbq-sauce-Black-pepper-sauce-Classic-bbq-sauce--768x970.jpg",
+      "image": null,
+      "imageMedium": null,
       "featuredMediaId": 528,
       "sourceUrl": "https://dunkndip.mv/restaurant-menu-item/black-pepper-chicken-strips/"
     },
@@ -1283,8 +1283,8 @@
       "isNew": false,
       "isOutOfStock": false,
       "spiceLevel": 0,
-      "image": "https://dunkndip.mv/wp-content/uploads/2025/07/Double-Cheese-Chicken-Burger-.jpg",
-      "imageMedium": "https://dunkndip.mv/wp-content/uploads/2025/07/Double-Cheese-Chicken-Burger--768x960.jpg",
+      "image": null,
+      "imageMedium": null,
       "featuredMediaId": 529,
       "sourceUrl": "https://dunkndip.mv/restaurant-menu-item/double-cheese-chicken-burger/"
     },
@@ -1302,8 +1302,8 @@
       "isNew": false,
       "isOutOfStock": false,
       "spiceLevel": 0,
-      "image": "https://dunkndip.mv/wp-content/uploads/2025/07/Fried-Chicken-Cheese-Burger.jpg",
-      "imageMedium": "https://dunkndip.mv/wp-content/uploads/2025/07/Fried-Chicken-Cheese-Burger-768x1036.jpg",
+      "image": null,
+      "imageMedium": null,
       "featuredMediaId": 530,
       "sourceUrl": "https://dunkndip.mv/restaurant-menu-item/fried-chicken-cheese-burger/"
     },
@@ -1454,8 +1454,8 @@
       "isNew": false,
       "isOutOfStock": false,
       "spiceLevel": 3,
-      "image": "https://dunkndip.mv/wp-content/uploads/2025/07/Spicy-Korean-Bbq-Chicken-Wings.jpg",
-      "imageMedium": "https://dunkndip.mv/wp-content/uploads/2025/07/Spicy-Korean-Bbq-Chicken-Wings-768x960.jpg",
+      "image": null,
+      "imageMedium": null,
       "featuredMediaId": 531,
       "sourceUrl": "https://dunkndip.mv/restaurant-menu-item/spicy-korean-bbq-chicken-wings/"
     },
@@ -1625,8 +1625,8 @@
       "isNew": false,
       "isOutOfStock": false,
       "spiceLevel": 0,
-      "image": "https://dunkndip.mv/wp-content/uploads/2025/07/Fried-Chicken-Fantasy-Pizza.jpg",
-      "imageMedium": "https://dunkndip.mv/wp-content/uploads/2025/07/Fried-Chicken-Fantasy-Pizza-768x1022.jpg",
+      "image": null,
+      "imageMedium": null,
       "featuredMediaId": 532,
       "sourceUrl": "https://dunkndip.mv/restaurant-menu-item/fried-chicken-fantasy-pizza/"
     },
@@ -1682,8 +1682,8 @@
       "isNew": false,
       "isOutOfStock": false,
       "spiceLevel": 1,
-      "image": "https://dunkndip.mv/wp-content/uploads/2025/07/Dunk-Beef-Lovers-Pizza.jpg",
-      "imageMedium": "https://dunkndip.mv/wp-content/uploads/2025/07/Dunk-Beef-Lovers-Pizza-768x768.jpg",
+      "image": null,
+      "imageMedium": null,
       "featuredMediaId": 533,
       "sourceUrl": "https://dunkndip.mv/restaurant-menu-item/dunk-beef-lovers-pizza/"
     },
@@ -1720,8 +1720,8 @@
       "isNew": false,
       "isOutOfStock": false,
       "spiceLevel": 1,
-      "image": "https://dunkndip.mv/wp-content/uploads/2025/07/Beef-Temptation-Pizza.jpg",
-      "imageMedium": "https://dunkndip.mv/wp-content/uploads/2025/07/Beef-Temptation-Pizza-768x885.jpg",
+      "image": null,
+      "imageMedium": null,
       "featuredMediaId": 479,
       "sourceUrl": "https://dunkndip.mv/restaurant-menu-item/chilli-chicken-pizza/"
     },
@@ -1739,8 +1739,8 @@
       "isNew": false,
       "isOutOfStock": false,
       "spiceLevel": 0,
-      "image": "https://dunkndip.mv/wp-content/uploads/2025/07/Fried-Calamari-Pizza.jpg",
-      "imageMedium": "https://dunkndip.mv/wp-content/uploads/2025/07/Fried-Calamari-Pizza-768x960.jpg",
+      "image": null,
+      "imageMedium": null,
       "featuredMediaId": 534,
       "sourceUrl": "https://dunkndip.mv/restaurant-menu-item/fried-calamari-pizza/"
     },
@@ -1815,8 +1815,8 @@
       "isNew": false,
       "isOutOfStock": false,
       "spiceLevel": 3,
-      "image": "https://dunkndip.mv/wp-content/uploads/2025/07/Kulhi-Chicken-Pizza.jpg",
-      "imageMedium": "https://dunkndip.mv/wp-content/uploads/2025/07/Kulhi-Chicken-Pizza-768x960.jpg",
+      "image": null,
+      "imageMedium": null,
       "featuredMediaId": 535,
       "sourceUrl": "https://dunkndip.mv/restaurant-menu-item/kulhi-chicken-pizza/"
     },
@@ -1834,8 +1834,8 @@
       "isNew": false,
       "isOutOfStock": false,
       "spiceLevel": 2,
-      "image": "https://dunkndip.mv/wp-content/uploads/2025/07/Double-Cheesy-Chicken-Pizza.jpg",
-      "imageMedium": "https://dunkndip.mv/wp-content/uploads/2025/07/Double-Cheesy-Chicken-Pizza-768x768.jpg",
+      "image": null,
+      "imageMedium": null,
       "featuredMediaId": 536,
       "sourceUrl": "https://dunkndip.mv/restaurant-menu-item/double-cheesy-chicken-pizza/"
     },
@@ -1853,8 +1853,8 @@
       "isNew": false,
       "isOutOfStock": false,
       "spiceLevel": 2,
-      "image": "https://dunkndip.mv/wp-content/uploads/2025/07/Double-Cheesy-Beef-Pizza.jpg",
-      "imageMedium": "https://dunkndip.mv/wp-content/uploads/2025/07/Double-Cheesy-Beef-Pizza-768x768.jpg",
+      "image": null,
+      "imageMedium": null,
       "featuredMediaId": 537,
       "sourceUrl": "https://dunkndip.mv/restaurant-menu-item/double-cheesy-beef-pizza/"
     },
@@ -1910,8 +1910,8 @@
       "isNew": false,
       "isOutOfStock": false,
       "spiceLevel": 0,
-      "image": "https://dunkndip.mv/wp-content/uploads/2025/07/Bbq-Beef-Pizza.jpg",
-      "imageMedium": "https://dunkndip.mv/wp-content/uploads/2025/07/Bbq-Beef-Pizza-768x902.jpg",
+      "image": null,
+      "imageMedium": null,
       "featuredMediaId": 473,
       "sourceUrl": "https://dunkndip.mv/restaurant-menu-item/bbq-beef-pizza/"
     },
@@ -1948,8 +1948,8 @@
       "isNew": false,
       "isOutOfStock": false,
       "spiceLevel": 1,
-      "image": "https://dunkndip.mv/wp-content/uploads/2025/07/Beef-Temptation-Pizza.jpg",
-      "imageMedium": "https://dunkndip.mv/wp-content/uploads/2025/07/Beef-Temptation-Pizza-768x885.jpg",
+      "image": null,
+      "imageMedium": null,
       "featuredMediaId": 479,
       "sourceUrl": "https://dunkndip.mv/restaurant-menu-item/beef-temptation-pizza/"
     },
@@ -1967,8 +1967,8 @@
       "isNew": false,
       "isOutOfStock": false,
       "spiceLevel": 0,
-      "image": "https://dunkndip.mv/wp-content/uploads/2025/07/Bbq-Chicken-Pizza.jpg",
-      "imageMedium": "https://dunkndip.mv/wp-content/uploads/2025/07/Bbq-Chicken-Pizza-768x960.jpg",
+      "image": null,
+      "imageMedium": null,
       "featuredMediaId": 475,
       "sourceUrl": "https://dunkndip.mv/restaurant-menu-item/bbq-chicken-pizza/"
     },
@@ -2005,8 +2005,8 @@
       "isNew": false,
       "isOutOfStock": false,
       "spiceLevel": 1,
-      "image": "https://dunkndip.mv/wp-content/uploads/2025/07/344440705_1028149148154567_5564580174208483812_n.jpg",
-      "imageMedium": "https://dunkndip.mv/wp-content/uploads/2025/07/344440705_1028149148154567_5564580174208483812_n-768x970.jpg",
+      "image": null,
+      "imageMedium": null,
       "featuredMediaId": 477,
       "sourceUrl": "https://dunkndip.mv/restaurant-menu-item/dunk-signature-chicken-pizza/"
     },
@@ -2024,8 +2024,8 @@
       "isNew": false,
       "isOutOfStock": false,
       "spiceLevel": 1,
-      "image": "https://dunkndip.mv/wp-content/uploads/2025/07/Dunk-Chicken-Lovers-Pizza.jpg",
-      "imageMedium": "https://dunkndip.mv/wp-content/uploads/2025/07/Dunk-Chicken-Lovers-Pizza-768x1151.jpg",
+      "image": null,
+      "imageMedium": null,
       "featuredMediaId": 538,
       "sourceUrl": "https://dunkndip.mv/restaurant-menu-item/dunk-chicken-lovers-pizza/"
     },
@@ -2043,8 +2043,8 @@
       "isNew": false,
       "isOutOfStock": false,
       "spiceLevel": 1,
-      "image": "https://dunkndip.mv/wp-content/uploads/2025/07/Beef-Bolognese-Pizza.jpg",
-      "imageMedium": "https://dunkndip.mv/wp-content/uploads/2025/07/Beef-Bolognese-Pizza-768x1151.jpg",
+      "image": null,
+      "imageMedium": null,
       "featuredMediaId": 476,
       "sourceUrl": "https://dunkndip.mv/restaurant-menu-item/beef-bolognese-pizza/"
     },
@@ -2062,8 +2062,8 @@
       "isNew": false,
       "isOutOfStock": false,
       "spiceLevel": 2,
-      "image": "https://dunkndip.mv/wp-content/uploads/2025/07/Beef-Supreme-Pizza.jpg",
-      "imageMedium": "https://dunkndip.mv/wp-content/uploads/2025/07/Beef-Supreme-Pizza-768x1151.jpg",
+      "image": null,
+      "imageMedium": null,
       "featuredMediaId": 478,
       "sourceUrl": "https://dunkndip.mv/restaurant-menu-item/beef-supreme-pizza/"
     },
@@ -2081,8 +2081,8 @@
       "isNew": false,
       "isOutOfStock": false,
       "spiceLevel": 2,
-      "image": "https://dunkndip.mv/wp-content/uploads/2025/07/Double-Cheesy-Chicken-Pizza.jpg",
-      "imageMedium": "https://dunkndip.mv/wp-content/uploads/2025/07/Double-Cheesy-Chicken-Pizza-768x768.jpg",
+      "image": null,
+      "imageMedium": null,
       "featuredMediaId": 536,
       "sourceUrl": "https://dunkndip.mv/restaurant-menu-item/chicken-supreme-pizza/"
     },
@@ -2119,8 +2119,8 @@
       "isNew": false,
       "isOutOfStock": false,
       "spiceLevel": 0,
-      "image": "https://dunkndip.mv/wp-content/uploads/2025/07/344440705_1028149148154567_5564580174208483812_n.jpg",
-      "imageMedium": "https://dunkndip.mv/wp-content/uploads/2025/07/344440705_1028149148154567_5564580174208483812_n-768x970.jpg",
+      "image": null,
+      "imageMedium": null,
       "featuredMediaId": 477,
       "sourceUrl": "https://dunkndip.mv/restaurant-menu-item/beef-pepperoni-pizza/"
     },
@@ -2157,8 +2157,8 @@
       "isNew": false,
       "isOutOfStock": false,
       "spiceLevel": 1,
-      "image": "https://dunkndip.mv/wp-content/uploads/2025/07/Butter-Chicken-Pizza.jpg",
-      "imageMedium": "https://dunkndip.mv/wp-content/uploads/2025/07/Butter-Chicken-Pizza-768x921.jpg",
+      "image": null,
+      "imageMedium": null,
       "featuredMediaId": 539,
       "sourceUrl": "https://dunkndip.mv/restaurant-menu-item/butter-chicken-pizza/"
     },
@@ -2176,8 +2176,8 @@
       "isNew": false,
       "isOutOfStock": false,
       "spiceLevel": 1,
-      "image": "https://dunkndip.mv/wp-content/uploads/2025/07/Dunk-Meat-Madness-Pizza.jpg",
-      "imageMedium": "https://dunkndip.mv/wp-content/uploads/2025/07/Dunk-Meat-Madness-Pizza-768x960.jpg",
+      "image": null,
+      "imageMedium": null,
       "featuredMediaId": 540,
       "sourceUrl": "https://dunkndip.mv/restaurant-menu-item/dunk-meat-madness-pizza/"
     },
@@ -2214,8 +2214,8 @@
       "isNew": false,
       "isOutOfStock": false,
       "spiceLevel": 1,
-      "image": "https://dunkndip.mv/wp-content/uploads/2025/07/Dunk-Signature-Beef-Pizza.jpg",
-      "imageMedium": "https://dunkndip.mv/wp-content/uploads/2025/07/Dunk-Signature-Beef-Pizza-768x960.jpg",
+      "image": null,
+      "imageMedium": null,
       "featuredMediaId": 541,
       "sourceUrl": "https://dunkndip.mv/restaurant-menu-item/dunk-signature-beef-pizza/"
     },
@@ -2252,8 +2252,8 @@
       "isNew": false,
       "isOutOfStock": false,
       "spiceLevel": 0,
-      "image": "https://dunkndip.mv/wp-content/uploads/2025/07/Belgian-Chocolate-Waffles.jpg",
-      "imageMedium": "https://dunkndip.mv/wp-content/uploads/2025/07/Belgian-Chocolate-Waffles-768x768.jpg",
+      "image": null,
+      "imageMedium": null,
       "featuredMediaId": 480,
       "sourceUrl": "https://dunkndip.mv/restaurant-menu-item/belgian-chocolate-waffles/"
     },
@@ -2271,8 +2271,8 @@
       "isNew": false,
       "isOutOfStock": false,
       "spiceLevel": 0,
-      "image": "https://dunkndip.mv/wp-content/uploads/2025/07/Nutella-Cookies-Waffles.jpg",
-      "imageMedium": "https://dunkndip.mv/wp-content/uploads/2025/07/Nutella-Cookies-Waffles-768x960.jpg",
+      "image": null,
+      "imageMedium": null,
       "featuredMediaId": 488,
       "sourceUrl": "https://dunkndip.mv/restaurant-menu-item/nutella-cookies-waffles/"
     },
@@ -2290,8 +2290,8 @@
       "isNew": false,
       "isOutOfStock": false,
       "spiceLevel": 0,
-      "image": "https://dunkndip.mv/wp-content/uploads/2025/07/Biscoff-Cheesecake.jpg",
-      "imageMedium": "https://dunkndip.mv/wp-content/uploads/2025/07/Biscoff-Cheesecake-768x1152.jpg",
+      "image": null,
+      "imageMedium": null,
       "featuredMediaId": 542,
       "sourceUrl": "https://dunkndip.mv/restaurant-menu-item/biscoff-cheesecake/"
     },
@@ -2309,8 +2309,8 @@
       "isNew": false,
       "isOutOfStock": false,
       "spiceLevel": 0,
-      "image": "https://dunkndip.mv/wp-content/uploads/2025/07/Basque-Cheesecake.jpeg",
-      "imageMedium": "https://dunkndip.mv/wp-content/uploads/2025/07/Basque-Cheesecake-768x960.jpeg",
+      "image": null,
+      "imageMedium": null,
       "featuredMediaId": 470,
       "sourceUrl": "https://dunkndip.mv/restaurant-menu-item/basque-cheesecake/"
     },
@@ -2328,8 +2328,8 @@
       "isNew": false,
       "isOutOfStock": false,
       "spiceLevel": 0,
-      "image": "https://dunkndip.mv/wp-content/uploads/2025/07/Belgian-Signature-Trayzy-.jpg",
-      "imageMedium": "https://dunkndip.mv/wp-content/uploads/2025/07/Belgian-Signature-Trayzy--768x960.jpg",
+      "image": null,
+      "imageMedium": null,
       "featuredMediaId": 543,
       "sourceUrl": "https://dunkndip.mv/restaurant-menu-item/belgian-signature-trayzy/"
     },
@@ -2347,8 +2347,8 @@
       "isNew": false,
       "isOutOfStock": false,
       "spiceLevel": 0,
-      "image": "https://dunkndip.mv/wp-content/uploads/2025/07/Belgian-White-Pista-Trayzy.jpg",
-      "imageMedium": "https://dunkndip.mv/wp-content/uploads/2025/07/Belgian-White-Pista-Trayzy-768x960.jpg",
+      "image": null,
+      "imageMedium": null,
       "featuredMediaId": 495,
       "sourceUrl": "https://dunkndip.mv/restaurant-menu-item/belgian-white-pista-trayzy/"
     },
@@ -2366,8 +2366,8 @@
       "isNew": false,
       "isOutOfStock": false,
       "spiceLevel": 0,
-      "image": "https://dunkndip.mv/wp-content/uploads/2025/07/Belgian-Hazelnut-Trayzy.jpg",
-      "imageMedium": "https://dunkndip.mv/wp-content/uploads/2025/07/Belgian-Hazelnut-Trayzy-768x960.jpg",
+      "image": null,
+      "imageMedium": null,
       "featuredMediaId": 491,
       "sourceUrl": "https://dunkndip.mv/restaurant-menu-item/belgian-hazelnut-trayzy/"
     },
@@ -2385,8 +2385,8 @@
       "isNew": false,
       "isOutOfStock": false,
       "spiceLevel": 0,
-      "image": "https://dunkndip.mv/wp-content/uploads/2025/07/Belgian-Kitkat-Trayzy.jpg",
-      "imageMedium": "https://dunkndip.mv/wp-content/uploads/2025/07/Belgian-Kitkat-Trayzy-768x960.jpg",
+      "image": null,
+      "imageMedium": null,
       "featuredMediaId": 499,
       "sourceUrl": "https://dunkndip.mv/restaurant-menu-item/belgian-kitkat-trayzy/"
     },
@@ -2404,8 +2404,8 @@
       "isNew": false,
       "isOutOfStock": false,
       "spiceLevel": 0,
-      "image": "https://dunkndip.mv/wp-content/uploads/2025/07/Belgian-Oreo-Trayzy.jpg",
-      "imageMedium": "https://dunkndip.mv/wp-content/uploads/2025/07/Belgian-Oreo-Trayzy-768x960.jpg",
+      "image": null,
+      "imageMedium": null,
       "featuredMediaId": 493,
       "sourceUrl": "https://dunkndip.mv/restaurant-menu-item/belgian-oreo-trayzy/"
     },
@@ -2442,8 +2442,8 @@
       "isNew": false,
       "isOutOfStock": false,
       "spiceLevel": 0,
-      "image": "https://dunkndip.mv/wp-content/uploads/2025/07/Nutella-Cookies-Trayzy.jpg",
-      "imageMedium": "https://dunkndip.mv/wp-content/uploads/2025/07/Nutella-Cookies-Trayzy-768x960.jpg",
+      "image": null,
+      "imageMedium": null,
       "featuredMediaId": 500,
       "sourceUrl": "https://dunkndip.mv/restaurant-menu-item/nutella-cookies-trayzy/"
     },
@@ -2461,8 +2461,8 @@
       "isNew": false,
       "isOutOfStock": false,
       "spiceLevel": 0,
-      "image": "https://dunkndip.mv/wp-content/uploads/2025/07/Belgian-Hazelnut-Brownie.jpg",
-      "imageMedium": "https://dunkndip.mv/wp-content/uploads/2025/07/Belgian-Hazelnut-Brownie-768x1151.jpg",
+      "image": null,
+      "imageMedium": null,
       "featuredMediaId": 486,
       "sourceUrl": "https://dunkndip.mv/restaurant-menu-item/belgian-hazelnut-brownie/"
     },
@@ -2480,8 +2480,8 @@
       "isNew": false,
       "isOutOfStock": false,
       "spiceLevel": 0,
-      "image": "https://dunkndip.mv/wp-content/uploads/2025/07/Belgian-Kitkat-Brownie.jpg",
-      "imageMedium": "https://dunkndip.mv/wp-content/uploads/2025/07/Belgian-Kitkat-Brownie-768x825.jpg",
+      "image": null,
+      "imageMedium": null,
       "featuredMediaId": 483,
       "sourceUrl": "https://dunkndip.mv/restaurant-menu-item/belgian-kitkat-brownie/"
     },
@@ -2499,8 +2499,8 @@
       "isNew": false,
       "isOutOfStock": false,
       "spiceLevel": 0,
-      "image": "https://dunkndip.mv/wp-content/uploads/2025/07/Belgian-White-Pista-Brownie.jpg",
-      "imageMedium": "https://dunkndip.mv/wp-content/uploads/2025/07/Belgian-White-Pista-Brownie-768x1151.jpg",
+      "image": null,
+      "imageMedium": null,
       "featuredMediaId": 484,
       "sourceUrl": "https://dunkndip.mv/restaurant-menu-item/belgian-white-pista-brownie/"
     },
@@ -2518,8 +2518,8 @@
       "isNew": false,
       "isOutOfStock": false,
       "spiceLevel": 0,
-      "image": "https://dunkndip.mv/wp-content/uploads/2025/07/Belgian-Oreo-Brownie.jpg",
-      "imageMedium": "https://dunkndip.mv/wp-content/uploads/2025/07/Belgian-Oreo-Brownie-768x1151.jpg",
+      "image": null,
+      "imageMedium": null,
       "featuredMediaId": 485,
       "sourceUrl": "https://dunkndip.mv/restaurant-menu-item/belgian-oreo-brownie/"
     },
@@ -2537,8 +2537,8 @@
       "isNew": false,
       "isOutOfStock": false,
       "spiceLevel": 0,
-      "image": "https://dunkndip.mv/wp-content/uploads/2025/07/Belgian-Classic-Brownie-1.jpg",
-      "imageMedium": "https://dunkndip.mv/wp-content/uploads/2025/07/Belgian-Classic-Brownie-1-768x1151.jpg",
+      "image": null,
+      "imageMedium": null,
       "featuredMediaId": 481,
       "sourceUrl": "https://dunkndip.mv/restaurant-menu-item/belgian-classic-brownie/"
     },
@@ -2556,8 +2556,8 @@
       "isNew": false,
       "isOutOfStock": false,
       "spiceLevel": 0,
-      "image": "https://dunkndip.mv/wp-content/uploads/2025/07/Nutella-Cookies-Brownie.jpg",
-      "imageMedium": "https://dunkndip.mv/wp-content/uploads/2025/07/Nutella-Cookies-Brownie-768x959.jpg",
+      "image": null,
+      "imageMedium": null,
       "featuredMediaId": 487,
       "sourceUrl": "https://dunkndip.mv/restaurant-menu-item/nutella-cookies-brownie/"
     },
@@ -2689,8 +2689,8 @@
       "isNew": false,
       "isOutOfStock": false,
       "spiceLevel": 0,
-      "image": "https://dunkndip.mv/wp-content/uploads/2025/07/Nutella-Cookies-Party-Pack.jpg",
-      "imageMedium": "https://dunkndip.mv/wp-content/uploads/2025/07/Nutella-Cookies-Party-Pack-768x960.jpg",
+      "image": null,
+      "imageMedium": null,
       "featuredMediaId": 490,
       "sourceUrl": "https://dunkndip.mv/restaurant-menu-item/nutella-cookies-party-pack/"
     },
@@ -2708,8 +2708,8 @@
       "isNew": false,
       "isOutOfStock": false,
       "spiceLevel": 0,
-      "image": "https://dunkndip.mv/wp-content/uploads/2025/07/Signature-Mini-Donut-Pack.jpg",
-      "imageMedium": "https://dunkndip.mv/wp-content/uploads/2025/07/Signature-Mini-Donut-Pack-768x960.jpg",
+      "image": null,
+      "imageMedium": null,
       "featuredMediaId": 507,
       "sourceUrl": "https://dunkndip.mv/restaurant-menu-item/signature-mini-donut-pack/"
     },
@@ -2727,8 +2727,8 @@
       "isNew": false,
       "isOutOfStock": false,
       "spiceLevel": 0,
-      "image": "https://dunkndip.mv/wp-content/uploads/2025/07/Biscoff-Donut-Pack.jpg",
-      "imageMedium": "https://dunkndip.mv/wp-content/uploads/2025/07/Biscoff-Donut-Pack-768x959.jpg",
+      "image": null,
+      "imageMedium": null,
       "featuredMediaId": 544,
       "sourceUrl": "https://dunkndip.mv/restaurant-menu-item/biscoff-donut-pack/"
     },
@@ -2746,8 +2746,8 @@
       "isNew": false,
       "isOutOfStock": false,
       "spiceLevel": 0,
-      "image": "https://dunkndip.mv/wp-content/uploads/2025/07/Belgian-Pista-Donut-Pack.jpg",
-      "imageMedium": "https://dunkndip.mv/wp-content/uploads/2025/07/Belgian-Pista-Donut-Pack-768x1172.jpg",
+      "image": null,
+      "imageMedium": null,
       "featuredMediaId": 505,
       "sourceUrl": "https://dunkndip.mv/restaurant-menu-item/belgian-pista-donut-pack/"
     },
@@ -2765,8 +2765,8 @@
       "isNew": false,
       "isOutOfStock": false,
       "spiceLevel": 0,
-      "image": "https://dunkndip.mv/wp-content/uploads/2025/07/Belgian-Hazelnut-Donut-Pack.jpg",
-      "imageMedium": "https://dunkndip.mv/wp-content/uploads/2025/07/Belgian-Hazelnut-Donut-Pack-768x1151.jpg",
+      "image": null,
+      "imageMedium": null,
       "featuredMediaId": 504,
       "sourceUrl": "https://dunkndip.mv/restaurant-menu-item/belgian-hazelnut-donut-pack/"
     },
@@ -2784,8 +2784,8 @@
       "isNew": false,
       "isOutOfStock": false,
       "spiceLevel": 0,
-      "image": "https://dunkndip.mv/wp-content/uploads/2025/07/Belgian-Kitkat-Donut-Pack.jpg",
-      "imageMedium": "https://dunkndip.mv/wp-content/uploads/2025/07/Belgian-Kitkat-Donut-Pack-768x1151.jpg",
+      "image": null,
+      "imageMedium": null,
       "featuredMediaId": 502,
       "sourceUrl": "https://dunkndip.mv/restaurant-menu-item/belgian-kitkat-donut-pack/"
     },
@@ -2803,8 +2803,8 @@
       "isNew": false,
       "isOutOfStock": false,
       "spiceLevel": 0,
-      "image": "https://dunkndip.mv/wp-content/uploads/2025/07/Belgian-Oreo-Donut-Pack.jpg",
-      "imageMedium": "https://dunkndip.mv/wp-content/uploads/2025/07/Belgian-Oreo-Donut-Pack-768x1151.jpg",
+      "image": null,
+      "imageMedium": null,
       "featuredMediaId": 506,
       "sourceUrl": "https://dunkndip.mv/restaurant-menu-item/belgian-oreo-donut-pack/"
     },
@@ -2822,8 +2822,8 @@
       "isNew": false,
       "isOutOfStock": false,
       "spiceLevel": 0,
-      "image": "https://dunkndip.mv/wp-content/uploads/2025/07/Belgian-Classic-Donut-Pack.jpg",
-      "imageMedium": "https://dunkndip.mv/wp-content/uploads/2025/07/Belgian-Classic-Donut-Pack-768x1151.jpg",
+      "image": null,
+      "imageMedium": null,
       "featuredMediaId": 501,
       "sourceUrl": "https://dunkndip.mv/restaurant-menu-item/belgian-classic-donut-pack/"
     },
@@ -2955,8 +2955,8 @@
       "isNew": false,
       "isOutOfStock": false,
       "spiceLevel": 0,
-      "image": "https://dunkndip.mv/wp-content/uploads/2025/07/Strawberry-Mojito-.jpg",
-      "imageMedium": "https://dunkndip.mv/wp-content/uploads/2025/07/Strawberry-Mojito--768x959.jpg",
+      "image": null,
+      "imageMedium": null,
       "featuredMediaId": 546,
       "sourceUrl": "https://dunkndip.mv/restaurant-menu-item/strawberry-mojito/"
     },
@@ -2993,8 +2993,8 @@
       "isNew": false,
       "isOutOfStock": false,
       "spiceLevel": 0,
-      "image": "https://dunkndip.mv/wp-content/uploads/2025/07/Peach-Iced-Tea.jpg",
-      "imageMedium": "https://dunkndip.mv/wp-content/uploads/2025/07/Peach-Iced-Tea-768x960.jpg",
+      "image": null,
+      "imageMedium": null,
       "featuredMediaId": 547,
       "sourceUrl": "https://dunkndip.mv/restaurant-menu-item/peach-iced-tea/"
     },
@@ -3031,8 +3031,8 @@
       "isNew": false,
       "isOutOfStock": false,
       "spiceLevel": 0,
-      "image": "https://dunkndip.mv/wp-content/uploads/2025/07/Strawberry-Iced-Tea.jpg",
-      "imageMedium": "https://dunkndip.mv/wp-content/uploads/2025/07/Strawberry-Iced-Tea-768x960.jpg",
+      "image": null,
+      "imageMedium": null,
       "featuredMediaId": 548,
       "sourceUrl": "https://dunkndip.mv/restaurant-menu-item/strawberry-iced-tea/"
     },
@@ -3050,8 +3050,8 @@
       "isNew": false,
       "isOutOfStock": false,
       "spiceLevel": 0,
-      "image": "https://dunkndip.mv/wp-content/uploads/2025/06/nutella-cookies.jpg",
-      "imageMedium": "https://dunkndip.mv/wp-content/uploads/2025/06/nutella-cookies-768x959.jpg",
+      "image": null,
+      "imageMedium": null,
       "featuredMediaId": 64,
       "sourceUrl": "https://dunkndip.mv/restaurant-menu-item/nutella-cookies-donut-pack/"
     },

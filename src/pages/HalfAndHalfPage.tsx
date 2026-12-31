@@ -132,7 +132,9 @@ export function HalfAndHalfPage() {
                 categorySlug="pizzas"
                 className="h-full w-full"
               />
-              <div className="pointer-events-none absolute inset-0 bg-gradient-to-t from-[#2A1810]/80 via-[#2A1810]/15 to-transparent" />
+              {firstHalf?.image && (
+                <div className="pointer-events-none absolute inset-0 bg-gradient-to-t from-[#2A1810]/80 via-[#2A1810]/15 to-transparent" />
+              )}
               <div className="absolute top-3 left-3">
                 <span
                   className={`inline-flex items-center rounded-full px-3 py-1 text-[11px] font-semibold ${
@@ -144,11 +146,19 @@ export function HalfAndHalfPage() {
                   Half 1
                 </span>
               </div>
-              <div className="absolute inset-x-3 bottom-3 text-white sm:inset-x-4 sm:bottom-4">
-                <p className="font-display text-base font-medium leading-tight sm:text-xl">
+              <div
+                className={`absolute inset-x-3 bottom-3 sm:inset-x-4 sm:bottom-4 ${
+                  firstHalf?.image ? 'text-white' : 'text-[#2A1810]'
+                }`}
+              >
+                <p className="font-display text-base font-bold leading-tight sm:text-xl">
                   {firstHalf?.name}
                 </p>
-                <p className="mt-1 text-xs font-semibold text-[#DFAD76]">
+                <p
+                  className={`mt-1 text-xs font-semibold ${
+                    firstHalf?.image ? 'text-[#DFAD76]' : 'text-[#B56E2E]'
+                  }`}
+                >
                   {formatMVR(firstHalf?.halfPrice || 0)}
                 </p>
               </div>
@@ -167,7 +177,9 @@ export function HalfAndHalfPage() {
                 categorySlug="pizzas"
                 className="h-full w-full"
               />
-              <div className="pointer-events-none absolute inset-0 bg-gradient-to-t from-[#2A1810]/80 via-[#2A1810]/15 to-transparent" />
+              {secondHalf?.image && (
+                <div className="pointer-events-none absolute inset-0 bg-gradient-to-t from-[#2A1810]/80 via-[#2A1810]/15 to-transparent" />
+              )}
               <div className="absolute top-3 right-3">
                 <span
                   className={`inline-flex items-center rounded-full px-3 py-1 text-[11px] font-semibold ${
@@ -179,11 +191,19 @@ export function HalfAndHalfPage() {
                   Half 2
                 </span>
               </div>
-              <div className="absolute inset-x-3 bottom-3 text-white sm:inset-x-4 sm:bottom-4">
-                <p className="font-display text-base font-medium leading-tight sm:text-xl">
+              <div
+                className={`absolute inset-x-3 bottom-3 sm:inset-x-4 sm:bottom-4 ${
+                  secondHalf?.image ? 'text-white' : 'text-[#2A1810]'
+                }`}
+              >
+                <p className="font-display text-base font-bold leading-tight sm:text-xl">
                   {secondHalf?.name}
                 </p>
-                <p className="mt-1 text-xs font-semibold text-[#DFAD76]">
+                <p
+                  className={`mt-1 text-xs font-semibold ${
+                    secondHalf?.image ? 'text-[#DFAD76]' : 'text-[#B56E2E]'
+                  }`}
+                >
                   {formatMVR(secondHalf?.halfPrice || 0)}
                 </p>
               </div>

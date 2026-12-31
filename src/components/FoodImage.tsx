@@ -1,5 +1,16 @@
 import { useState } from 'react';
-import { Coffee, Cookie, Flame, Pizza, Sandwich, UtensilsCrossed } from 'lucide-react';
+import {
+  CakeSlice,
+  Coffee,
+  Cookie,
+  CupSoda,
+  Drumstick,
+  Flame,
+  Package,
+  Pizza,
+  Sandwich,
+  UtensilsCrossed,
+} from 'lucide-react';
 import type { MenuGroup } from '../types/menu';
 
 interface FoodImageProps {
@@ -15,12 +26,36 @@ interface FoodImageProps {
 }
 
 function getCategoryIcon(categorySlug?: string, group?: MenuGroup) {
-  if (categorySlug === 'pizzas') return Pizza;
-  if (categorySlug === 'cold-drinks' || categorySlug === 'hot-drinks') return Coffee;
-  if (group === 'desserts') return Cookie;
-  if (categorySlug === 'burgers-with-fries' || categorySlug === 'submarine') return Sandwich;
-  if (categorySlug === 'chicken-wings' || categorySlug === 'dirty-fries') return Flame;
-  return UtensilsCrossed;
+  switch (categorySlug) {
+    case 'cold-drinks':
+      return CupSoda;
+    case 'hot-drinks':
+      return Coffee;
+    case 'pizzas':
+      return Pizza;
+    case 'cake':
+    case 'belgian-brownie':
+    case 'waffles':
+    case 'trayzy':
+      return CakeSlice;
+    case 'mini-donut-pack':
+      return Cookie;
+    case 'chicken-wings':
+    case 'chicken-strips':
+      return Drumstick;
+    case 'burgers-with-fries':
+    case 'submarine':
+      return Sandwich;
+    case 'dirty-fries':
+    case 'dips':
+      return Flame;
+    case 'packs-deals':
+      return Package;
+    default:
+      if (group === 'desserts') return Cookie;
+      if (group === 'drinks') return CupSoda;
+      return UtensilsCrossed;
+  }
 }
 
 export function FoodImage({
@@ -41,7 +76,6 @@ export function FoodImage({
   const Icon = getCategoryIcon(categorySlug, group);
 
   if (!hasValidImage) {
-    // Refined editorial tasting card fallback when official photography is pending
     const surfaceTone =
       group === 'desserts'
         ? 'bg-[#F3E9DC] text-[#5B341C]'
@@ -55,8 +89,8 @@ export function FoodImage({
           className={`relative flex items-center justify-center overflow-hidden select-none ${surfaceTone} ${className}`}
           aria-label={alt}
         >
-          <div className="flex h-8 w-8 items-center justify-center rounded-full bg-white/75 text-[#B56E2E]">
-            <Icon className="h-4 w-4" strokeWidth={1.8} />
+          <div className="flex h-9 w-9 items-center justify-center rounded-full bg-white/80 text-[#B56E2E]">
+            <Icon className="h-4 w-4" strokeWidth={1.85} />
           </div>
         </div>
       );
@@ -67,16 +101,13 @@ export function FoodImage({
         className={`relative flex flex-col items-center justify-center overflow-hidden select-none ${surfaceTone} ${className}`}
         aria-label={alt}
       >
-        <div className="pointer-events-none absolute inset-3 rounded-[inherit] border border-[#2A1810]/[0.06]" />
+        <div className="pointer-events-none absolute inset-3 rounded-[inherit] border border-[#2A1810]/[0.05]" />
         <div className="flex flex-col items-center justify-center px-5 text-center">
-          <div className="mb-2.5 flex h-10 w-10 items-center justify-center rounded-full bg-white/70 text-[#B56E2E] shadow-xs">
-            <Icon className="h-4 w-4" strokeWidth={1.75} />
+          <div className="flex h-12 w-12 items-center justify-center rounded-full bg-white/80 text-[#B56E2E] shadow-xs">
+            <Icon className="h-5 w-5" strokeWidth={1.8} />
           </div>
-          <span className="font-display text-sm font-medium leading-snug text-[#2A1810]/85 line-clamp-2 sm:text-base">
-            {alt}
-          </span>
           {categoryName && (
-            <span className="mt-1.5 text-[10px] font-semibold uppercase tracking-[0.14em] text-[#685042]/75">
+            <span className="mt-2.5 text-[10px] font-semibold uppercase tracking-[0.14em] text-[#685042]/75">
               {categoryName}
             </span>
           )}
