@@ -62,7 +62,6 @@ export function ProductBottomSheet() {
     }
   }, [activeItem, renderedItem]);
 
-  // Detect natural image aspect ratio for mobile framing (4:5 portrait vs 1:1 square)
   useEffect(() => {
     if (!renderedItem?.image) {
       setIsPortraitImg(false);
@@ -97,12 +96,12 @@ export function ProductBottomSheet() {
 
   if (!renderedItem) return null;
 
+  const hasPhoto = Boolean(renderedItem.image);
   const displayedPrice =
     renderedItem.halfPrice !== null && pizzaMode === 'half'
       ? renderedItem.halfPrice
       : renderedItem.price;
 
-  // Continuous touch drag-to-dismiss on mobile
   const handleTouchStart = (e: React.TouchEvent, forceAllow = false) => {
     if (isDesktop) return;
     const scrollTop = scrollRef.current?.scrollTop ?? 0;
@@ -142,7 +141,6 @@ export function ProductBottomSheet() {
       : `translateY(${dragY}px)`;
 
   const sheetOpacity = isDesktop && (phase === 'entering' || phase === 'closing') ? 0 : 1;
-
   const backdropOpacity = phase === 'entering' || phase === 'closing' ? 0 : 1;
 
   return (
@@ -173,16 +171,26 @@ export function ProductBottomSheet() {
               ? 'transform 280ms cubic-bezier(0.32, 0.72, 0, 1), opacity 220ms ease-out'
               : 'transform 300ms cubic-bezier(0.32, 0.72, 0, 1)',
         }}
-        className="glass-sheet relative z-10 flex max-h-[88vh] w-full max-w-[430px] flex-col overflow-hidden rounded-t-[28px] md:max-h-[600px] md:max-w-[780px] md:rounded-[30px]"
+        className={`glass-sheet relative z-10 flex max-h-[88vh] w-full flex-col overflow-hidden rounded-t-[28px] md:rounded-[30px] ${
+          hasPhoto
+            ? 'max-w-[430px] md:max-h-[600px] md:max-w-[780px]'
+            : 'max-w-[430px] md:max-w-[480px]'
+        }`}
       >
         {/* Mobile Swipeable Top Drag Handle */}
         <div
           onTouchStart={(e) => handleTouchStart(e, true)}
           onTouchMove={handleTouchMove}
           onTouchEnd={handleTouchEnd}
-          className="absolute inset-x-0 top-0 z-20 flex justify-center pt-2.5 pb-5 touch-none md:hidden"
+          className={`z-20 flex justify-center pt-2.5 touch-none md:hidden ${
+            hasPhoto ? 'absolute inset-x-0 top-0 pb-5' : 'pb-1'
+          }`}
         >
-          <div className="h-1.5 w-11 rounded-full bg-white/85 shadow-sm" />
+          <div
+            className={`h-1.5 w-11 rounded-full ${
+              hasPhoto ? 'bg-white/85 shadow-sm' : 'bg-[#2A1810]/15'
+            }`}
+          />
         </div>
 
         {/* Close Button */}
@@ -195,60 +203,92 @@ export function ProductBottomSheet() {
           <X className="h-4 w-4" />
         </button>
 
-        {/* Responsive Split Layout: Vertical Sheet on Mobile, Horizontal 50/50 Split on Desktop */}
+        {/* Responsive Content */}
         <div
           ref={scrollRef}
           onTouchStart={(e) => handleTouchStart(e, false)}
           onTouchMove={handleTouchMove}
           onTouchEnd={handleTouchEnd}
-          className="overflow-y-auto overscroll-contain md:grid md:grid-cols-12 md:overflow-hidden"
+          className={`overflow-y-auto overscroll-contain ${
+            hasPhoto ? 'md:grid md:grid-cols-12 md:overflow-hidden' : ''
+          }`}
         >
-          {/* Left / Top Image Column */}
+          {/* Optional Photo Column (shown only if a real photo is attached) */}
+          {hasPhoto && (
+            <div
+              className={`relative w-full overflow-hidden bg-[#F2EAE0] md:col-span-6 md:aspect-auto md:h-full md:min-h-[430px] md:max-h-none ${
+                isPortraitImg ? 'aspect-[4/5] max-h-[52vh]' : 'aspect-square max-h-[46vh]'
+              }`}
+            >
+              <FoodImage
+                src={renderedItem.image}
+                alt={renderedItem.name}
+                categoryName={renderedItem.categoryName}
+                categorySlug={renderedItem.categorySlug}
+                group={renderedItem.group}
+                priority
+                className="h-full w-full"
+              />
+
+              <div className="pointer-events-none absolute bottom-3 left-3.5 flex flex-wrap gap-1.5 md:top-4 md:bottom-auto md:left-4">
+                {renderedItem.isTopSeller && (
+                  <span className="liquid-glass-pill inline-flex items-center gap-1 rounded-full px-2.5 py-1 text-[11px] font-semibold text-[#2A1810]">
+                    <Star className="h-3 w-3 fill-[#B56E2E] text-[#B56E2E]" />
+                    Popular
+                  </span>
+                )}
+                {renderedItem.isNew && (
+                  <span className="liquid-glass-dark inline-flex items-center gap-1 rounded-full px-2.5 py-1 text-[11px] font-semibold text-[#FAF6F0]">
+                    <Sparkles className="h-3 w-3 text-[#DFAD76]" />
+                    New
+                  </span>
+                )}
+                {renderedItem.spiceLevel > 0 && (
+                  <span className="liquid-glass-pill inline-flex items-center rounded-full px-2.5 py-1 text-[11px]">
+                    <SpiceIndicator level={renderedItem.spiceLevel} showLabel size="xs" />
+                  </span>
+                )}
+              </div>
+            </div>
+          )}
+
+          {/* Details Column */}
           <div
-            className={`relative w-full overflow-hidden bg-[#F2EAE0] md:col-span-6 md:aspect-auto md:h-full md:min-h-[430px] md:max-h-none ${
-              isPortraitImg ? 'aspect-[4/5] max-h-[52vh]' : 'aspect-square max-h-[46vh]'
+            className={`px-5 pb-[max(1.75rem,env(safe-area-inset-bottom))] md:px-7 md:py-7 ${
+              hasPhoto
+                ? 'pt-4 md:col-span-6 md:flex md:max-h-[600px] md:flex-col md:justify-center md:overflow-y-auto md:px-8 md:py-8'
+                : 'pt-4'
             }`}
           >
-            <FoodImage
-              src={renderedItem.image}
-              alt={renderedItem.name}
-              categoryName={renderedItem.categoryName}
-              categorySlug={renderedItem.categorySlug}
-              group={renderedItem.group}
-              priority
-              className="h-full w-full"
-            />
+            {/* Badges inline when text-only */}
+            {!hasPhoto && (renderedItem.isTopSeller || renderedItem.isNew || renderedItem.spiceLevel > 0) && (
+              <div className="mb-3 flex flex-wrap items-center gap-1.5 pr-10">
+                {renderedItem.isTopSeller && (
+                  <span className="inline-flex items-center gap-1 rounded-full bg-[#EFE5D8] px-2.5 py-1 text-[11px] font-semibold text-[#4A2511]">
+                    <Star className="h-3 w-3 fill-[#B56E2E] text-[#B56E2E]" />
+                    Popular
+                  </span>
+                )}
+                {renderedItem.isNew && (
+                  <span className="inline-flex items-center gap-1 rounded-full bg-[#2A1810] px-2.5 py-1 text-[11px] font-semibold text-[#FAF6F0]">
+                    <Sparkles className="h-3 w-3 text-[#DFAD76]" />
+                    New
+                  </span>
+                )}
+                {renderedItem.spiceLevel > 0 && (
+                  <span className="inline-flex items-center rounded-full bg-white/80 px-2.5 py-1 text-[11px] border border-[#2A1810]/[0.06]">
+                    <SpiceIndicator level={renderedItem.spiceLevel} showLabel size="xs" />
+                  </span>
+                )}
+              </div>
+            )}
 
-            {/* Floating Liquid Glass Micro-Badges */}
-            <div className="pointer-events-none absolute bottom-3 left-3.5 flex flex-wrap gap-1.5 md:top-4 md:bottom-auto md:left-4">
-              {renderedItem.isTopSeller && (
-                <span className="liquid-glass-pill inline-flex items-center gap-1 rounded-full px-2.5 py-1 text-[11px] font-semibold text-[#2A1810]">
-                  <Star className="h-3 w-3 fill-[#B56E2E] text-[#B56E2E]" />
-                  Popular
-                </span>
-              )}
-              {renderedItem.isNew && (
-                <span className="liquid-glass-dark inline-flex items-center gap-1 rounded-full px-2.5 py-1 text-[11px] font-semibold text-[#FAF6F0]">
-                  <Sparkles className="h-3 w-3 text-[#DFAD76]" />
-                  New
-                </span>
-              )}
-              {renderedItem.spiceLevel > 0 && (
-                <span className="liquid-glass-pill inline-flex items-center rounded-full px-2.5 py-1 text-[11px]">
-                  <SpiceIndicator level={renderedItem.spiceLevel} showLabel size="xs" />
-                </span>
-              )}
-            </div>
-          </div>
-
-          {/* Right / Bottom Details Column */}
-          <div className="px-5 pt-4 pb-[max(1.5rem,env(safe-area-inset-bottom))] md:col-span-6 md:flex md:max-h-[600px] md:flex-col md:justify-center md:overflow-y-auto md:px-8 md:py-8">
             <div className="flex items-start justify-between gap-4 md:block">
               <div>
                 <p className="text-[10px] font-semibold uppercase tracking-[0.14em] text-[#B56E2E] md:text-[11px]">
                   {renderedItem.categoryName}
                 </p>
-                <h2 className="mt-0.5 font-display text-2xl font-extrabold leading-tight text-[#2A1810] md:mt-1.5 md:pr-8 md:text-3xl">
+                <h2 className="mt-0.5 pr-8 font-display text-2xl font-extrabold leading-tight text-[#2A1810] md:mt-1 md:text-3xl">
                   {renderedItem.name}
                 </h2>
               </div>
@@ -273,7 +313,7 @@ export function ProductBottomSheet() {
 
             {/* Variants / Pack Sizes */}
             {variants.length > 0 && (
-              <div className="mt-4 md:mt-6">
+              <div className="mt-5">
                 <p className="text-[10px] font-semibold uppercase tracking-[0.14em] text-[#937C6D]">
                   {renderedItem.categorySlug === 'pizzas' ? 'Format' : 'Options'}
                 </p>
@@ -330,7 +370,7 @@ export function ProductBottomSheet() {
 
             {/* Pizza Half & Half quick link */}
             {renderedItem.halfPrice !== null && (
-              <div className="mt-4 pt-1 md:mt-5">
+              <div className="mt-5 pt-1">
                 <Link
                   to={`/half-and-half?first=${renderedItem.slug}`}
                   onClick={closeProduct}

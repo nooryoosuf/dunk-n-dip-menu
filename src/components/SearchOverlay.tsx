@@ -152,14 +152,16 @@ export function SearchOverlay({ open, onClose }: SearchOverlayProps) {
                   }}
                   className="group flex w-full items-center gap-3 rounded-2xl bg-white p-2.5 text-left border border-[#2A1810]/[0.06] transition-all hover:border-[#B56E2E]/35 hover:shadow-sm"
                 >
-                  <FoodImage
-                    src={item.imageMedium || item.image}
-                    alt={item.name}
-                    categorySlug={item.categorySlug}
-                    group={item.group}
-                    compact
-                    className="h-16 w-16 shrink-0 rounded-xl"
-                  />
+                  {(item.imageMedium || item.image) && (
+                    <FoodImage
+                      src={item.imageMedium || item.image}
+                      alt={item.name}
+                      categorySlug={item.categorySlug}
+                      group={item.group}
+                      compact
+                      className="h-14 w-14 shrink-0 rounded-xl"
+                    />
+                  )}
                   <div className="min-w-0 flex-1">
                     <div className="flex items-center gap-1.5">
                       <span className="truncate text-[10px] font-semibold uppercase tracking-[0.1em] text-[#937C6D]">

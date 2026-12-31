@@ -319,13 +319,15 @@ export function HalfAndHalfPage() {
                   : 'border-[#2A1810]/[0.07] bg-white hover:border-[#B56E2E]/45'
               }`}
             >
-              <FoodImage
-                src={pizza.imageMedium || pizza.image}
-                alt={pizza.name}
-                categorySlug="pizzas"
-                compact
-                className="h-16 w-16 shrink-0 rounded-xl"
-              />
+              {(pizza.imageMedium || pizza.image) && (
+                <FoodImage
+                  src={pizza.imageMedium || pizza.image}
+                  alt={pizza.name}
+                  categorySlug="pizzas"
+                  compact
+                  className="h-14 w-14 shrink-0 rounded-xl"
+                />
+              )}
               <div className="min-w-0 flex-1">
                 <div className="flex items-center gap-1.5">
                   <p className="truncate font-display text-sm font-medium text-[#2A1810]">

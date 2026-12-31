@@ -11,25 +11,28 @@ interface ProductListRowProps {
 
 export function ProductListRow({ item }: ProductListRowProps) {
   const { openProduct } = useProductSheet();
+  const hasPhoto = Boolean(item.imageMedium || item.image);
 
   return (
     <button
       type="button"
       onClick={() => openProduct(item)}
-      className="glass-card group flex w-full items-center gap-3.5 rounded-2xl p-2.5 text-left sm:p-3 transition-all active:scale-[0.99]"
+      className="glass-card group flex w-full items-center gap-3.5 rounded-2xl px-4 py-3.5 text-left transition-all active:scale-[0.99]"
     >
-      <FoodImage
-        src={item.imageMedium || item.image}
-        alt={item.name}
-        categorySlug={item.categorySlug}
-        group={item.group}
-        compact
-        className="h-16 w-16 shrink-0 rounded-xl sm:h-[72px] sm:w-[72px]"
-        imgClassName="group-hover:scale-[1.05]"
-      />
+      {hasPhoto && (
+        <FoodImage
+          src={item.imageMedium || item.image}
+          alt={item.name}
+          categorySlug={item.categorySlug}
+          group={item.group}
+          compact
+          className="h-14 w-14 shrink-0 rounded-xl sm:h-16 sm:w-16"
+          imgClassName="group-hover:scale-[1.05]"
+        />
+      )}
 
       <div className="min-w-0 flex-1">
-        <div className="flex items-center gap-1.5">
+        <div className="flex flex-wrap items-center gap-1.5">
           <h3 className="truncate font-display text-[15px] font-bold text-[#2A1810] transition-colors group-hover:text-[#B56E2E] sm:text-base">
             {item.name}
           </h3>
@@ -48,7 +51,7 @@ export function ProductListRow({ item }: ProductListRowProps) {
         </div>
 
         {item.description && (
-          <p className="mt-0.5 line-clamp-1 text-xs text-[#685042] sm:line-clamp-2">
+          <p className="mt-1 line-clamp-2 text-xs leading-relaxed text-[#685042]">
             {item.description}
           </p>
         )}
