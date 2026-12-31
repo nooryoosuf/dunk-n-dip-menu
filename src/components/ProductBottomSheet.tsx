@@ -283,26 +283,24 @@ export function ProductBottomSheet() {
               </div>
             )}
 
-            <div className="flex items-start justify-between gap-4 md:block">
-              <div>
-                <p className="text-[10px] font-semibold uppercase tracking-[0.14em] text-[#B56E2E] md:text-[11px]">
-                  {renderedItem.categoryName}
-                </p>
-                <h2 className="mt-0.5 pr-8 font-display text-2xl font-extrabold leading-tight text-[#2A1810] md:mt-1 md:text-3xl">
-                  {renderedItem.name}
-                </h2>
-              </div>
+            <div className="pr-11">
+              <p className="text-[10px] font-semibold uppercase tracking-[0.14em] text-[#B56E2E] md:text-[11px]">
+                {renderedItem.categoryName}
+              </p>
+              <h2 className="mt-0.5 font-display text-2xl font-extrabold leading-tight text-[#2A1810] md:mt-1 md:text-3xl">
+                {renderedItem.name}
+              </h2>
+            </div>
 
-              <div className="shrink-0 text-right md:mt-3 md:flex md:items-baseline md:gap-2.5 md:text-left">
-                <p className="font-display text-xl font-bold text-[#2A1810] md:text-2xl">
-                  {formatMVR(displayedPrice)}
-                </p>
-                {renderedItem.halfPrice !== null && pizzaMode === 'whole' && (
-                  <p className="text-[11px] font-medium text-[#685042] md:text-xs">
-                    · Half {formatMVR(renderedItem.halfPrice)}
-                  </p>
-                )}
-              </div>
+            <div className="mt-3 flex flex-wrap items-baseline gap-2.5">
+              <p className="font-display text-2xl font-extrabold tracking-tight text-[#4A2511] md:text-[26px]">
+                {formatMVR(displayedPrice)}
+              </p>
+              {renderedItem.halfPrice !== null && pizzaMode === 'whole' && (
+                <span className="rounded-full bg-[#EFE5D8] px-2.5 py-0.5 text-xs font-semibold text-[#685042]">
+                  Half {formatMVR(renderedItem.halfPrice)}
+                </span>
+              )}
             </div>
 
             {renderedItem.description && (
