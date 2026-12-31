@@ -1,5 +1,5 @@
 import { useEffect, useState } from 'react';
-import { HashRouter, Route, Routes, useLocation } from 'react-router-dom';
+import { BrowserRouter, Route, Routes, useLocation } from 'react-router-dom';
 import { Navbar } from './components/Navbar';
 import { BottomOrderBar } from './components/BottomOrderBar';
 import { Footer } from './components/Footer';
@@ -80,7 +80,7 @@ function AppShell() {
 
 export default function App() {
   return (
-    <HashRouter>
+    <BrowserRouter>
       <MenuDataProvider>
         <MenuFilterProvider>
           <ProductSheetProvider>
@@ -88,6 +88,6 @@ export default function App() {
           </ProductSheetProvider>
         </MenuFilterProvider>
       </MenuDataProvider>
-    </HashRouter>
+    </BrowserRouter>
   );
 }
